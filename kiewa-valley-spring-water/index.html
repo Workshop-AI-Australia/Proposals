@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Workshop AI · proposal for Kiewa Valley Spring Water</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#F2F4F3;--paper-2:#E7E9E8;--paper-warm:#E9EBEA;
+    --ink:#22333B;--ink-soft:#5A6670;--ink-faint:#8C969D;
+    --accent:#A9927D;--accent-deep:#8A7460;--accent-soft:#D8C9BA;
+    --jet:#22333B;--jet-2:#2C3F49;
+    --muted:#C9CDCB;--line:rgba(34,51,59,0.12);--line-soft:#DDE0DF;
+    --on-dark:#F2F4F3;--on-dark-soft:rgba(242,244,243,0.74);--on-dark-faint:rgba(242,244,243,0.5);
+    --highlight:#E7E2DB;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:"Instrument Sans",sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  .page{max-width:880px;margin:0 auto;padding:0 40px}
+  h1,h2,h3{font-family:"Archivo",sans-serif;font-weight:800;line-height:1.05;letter-spacing:-0.01em}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent-deep)}
+
+  /* Cover */
+  .cover{background:var(--jet);color:var(--on-dark);padding:96px 0 64px;border-bottom:none;position:relative;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%)}
+  .cover > *{max-width:800px;margin-left:auto;margin-right:auto}
+  .cover .eyebrow{color:var(--accent);opacity:0;animation:rise .7s ease forwards}
+  .cover h1{color:var(--on-dark);font-size:clamp(38px,6.4vw,66px);font-weight:900;text-transform:uppercase;letter-spacing:-0.01em;margin:22px 0 26px;max-width:15ch;opacity:0;animation:rise .7s ease .08s forwards}
+  .cover h1 em{font-style:normal;color:var(--accent)}
+  .cover .lede{font-size:clamp(18px,2.1vw,21px);color:var(--on-dark-soft);max-width:62ch;opacity:0;animation:rise .7s ease .16s forwards}
+  .cover-meta{margin-top:40px;display:flex;gap:48px;flex-wrap:wrap;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:0.06em;color:var(--on-dark-faint);opacity:0;animation:rise .7s ease .24s forwards}
+  .cover-meta div{display:flex;flex-direction:column;gap:5px}
+  .cover-meta strong{font-family:"Archivo",sans-serif;color:var(--on-dark);font-weight:700}
+
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(26px,3.4vw,38px);font-weight:900;text-transform:uppercase;margin-bottom:18px;max-width:24ch}
+  h2 .num{display:flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:500;color:var(--accent-deep);letter-spacing:0.1em;margin-bottom:12px;text-transform:uppercase}
+  h2 .num::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+  .intro{font-size:18px;color:var(--ink-soft);max-width:64ch;margin-bottom:8px}
+  .intro + .intro{margin-top:14px}
+
+  /* Dark band sections */
+  .dark{background:var(--jet);color:var(--on-dark);border-bottom:none;position:relative;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%)}
+  .dark > *{max-width:800px;margin-left:auto;margin-right:auto}
+  .dark h2{color:var(--on-dark)}
+  .dark h2 .num{color:var(--accent)}
+  .dark .intro{color:var(--on-dark-soft)}
+  .dark .gate-note{color:var(--on-dark-soft)}
+  .dark .q{background:rgba(242,244,243,0.05);border-color:rgba(242,244,243,0.16)}
+  .dark .q .qn{color:var(--accent)}
+  .dark .q h4{color:var(--on-dark)}
+  .dark .q p{color:var(--on-dark-soft)}
+  .dark .epilogue p, .dark.epilogue p{color:var(--on-dark-soft)}
+  .dark .signoff{color:var(--on-dark-soft)}
+  .dark .signoff strong{color:var(--on-dark)}
+  .dark-wrap{background:var(--jet)}
+
+  /* Diagram frame */
+  .dia{margin:36px 0 8px;padding:32px 28px;background:var(--jet);border:1px solid rgba(242,244,243,0.12);border-radius:8px}
+  .dia svg{width:100%;height:auto;display:block;max-width:760px;margin:0 auto}
+  .dia-cap{text-align:center;margin-top:18px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--on-dark-faint);letter-spacing:0.08em;text-transform:uppercase}
+
+  /* Scene / pull */
+  .scene{display:grid;grid-template-columns:1fr;gap:0;background:var(--paper-2);border-left:4px solid var(--accent);padding:28px 32px;margin:32px 0;border-radius:4px}
+  .scene .scene-label{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:12px;font-weight:500}
+  .scene p{font-family:"Archivo",sans-serif;font-weight:700;font-size:18px;line-height:1.45;color:var(--ink);max-width:none}
+  .scene p + p{margin-top:10px}
+
+  /* Three-col */
+  .three{display:grid;grid-template-columns:1fr;gap:28px;margin-top:32px}
+  @media(min-width:760px){.three{grid-template-columns:repeat(3,1fr);gap:32px}}
+  .three .bar{width:34px;height:3px;background:var(--accent);margin-bottom:14px}
+  .three h3{font-size:18px;font-weight:800;margin-bottom:8px}
+  .three p{font-size:15px;color:var(--ink-soft)}
+
+  /* Gate (four questions) */
+  .gate{display:grid;grid-template-columns:1fr;gap:14px;margin-top:32px}
+  @media(min-width:680px){.gate{grid-template-columns:repeat(2,1fr);gap:16px}}
+  .q{background:var(--paper);border:1px solid var(--line-soft);border-radius:8px;padding:20px 22px;display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:start}
+  .q .qn{font-family:"Archivo",sans-serif;font-size:24px;font-weight:900;color:var(--accent-deep);line-height:1}
+  .q h4{font-family:"Archivo",sans-serif;font-size:16px;font-weight:800;margin-bottom:3px}
+  .q p{font-size:14.5px;color:var(--ink-soft);margin:0}
+  .gate-note{margin-top:18px;font-size:15px;color:var(--ink-soft);font-style:italic;max-width:64ch}
+
+  /* Steps (units of work) */
+  .steps{margin-top:32px;display:grid;grid-template-columns:1fr;gap:0}
+  .step{display:grid;grid-template-columns:46px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+  @media(min-width:720px){.step{grid-template-columns:60px 1fr;gap:28px}}
+  .step:last-child{border-bottom:1px solid var(--line)}
+  .step-n{font-family:"Archivo",sans-serif;font-weight:900;font-size:19px;color:var(--jet);width:46px;height:46px;border:2px solid var(--jet);border-radius:50%;display:flex;align-items:center;justify-content:center}
+  @media(min-width:720px){.step-n{width:60px;height:60px;font-size:24px}}
+  .step.first .step-n{border-color:var(--accent);color:var(--accent-deep);background:rgba(169,146,125,0.12)}
+  .step-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:6px}
+  .step h3{font-size:clamp(19px,2.3vw,23px);font-weight:800;text-transform:uppercase;letter-spacing:-0.005em}
+  .step .tag{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:4px 9px;color:var(--jet);border:1px solid var(--muted);border-radius:4px}
+  .step.first .tag{color:var(--accent-deep);border-color:var(--accent);background:rgba(169,146,125,0.12)}
+  .step p{font-size:15.5px;color:var(--ink-soft);max-width:62ch}
+
+  /* Steps on a dark band */
+  .dark .step{border-top-color:rgba(242,244,243,0.14)}
+  .dark .step:last-child{border-bottom-color:rgba(242,244,243,0.14)}
+  .dark .step-n{color:var(--on-dark);border-color:rgba(242,244,243,0.7)}
+  .dark .step.first .step-n{border-color:var(--accent);color:var(--accent);background:rgba(169,146,125,0.16)}
+  .dark .step h3{color:var(--on-dark)}
+  .dark .step p{color:var(--on-dark-soft)}
+  .dark .step .tag{color:var(--on-dark-soft);border-color:rgba(242,244,243,0.3)}
+  .dark .step.first .tag{color:var(--accent);border-color:var(--accent);background:rgba(169,146,125,0.16)}
+  /* Scope */
+  .scope{display:grid;grid-template-columns:1fr;gap:28px;margin-top:28px}
+  @media(min-width:680px){.scope{grid-template-columns:1fr 1fr;gap:32px}}
+  .scope-col h4{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px;font-weight:500}
+  .scope-col.in h4{color:var(--accent-deep)}
+  .scope-col.out h4{color:var(--ink-faint)}
+  .scope-col ul{list-style:none}
+  .scope-col li{padding:9px 0 9px 22px;font-size:15px;color:var(--ink-soft);border-top:1px solid var(--line-soft);position:relative;line-height:1.5}
+  .scope-col li:last-child{border-bottom:1px solid var(--line-soft)}
+  .scope-col.in li::before{content:"+";position:absolute;left:0;color:var(--accent-deep);font-weight:700}
+  .scope-col.out li::before{content:"\2013";position:absolute;left:0;color:var(--ink-faint)}
+
+  /* Investment */
+  .invest{background:var(--ink);color:var(--paper);padding:40px 44px;border-radius:4px;margin:32px 0}
+  .invest-row{display:grid;grid-template-columns:1fr;gap:28px}
+  @media(min-width:640px){.invest-row{grid-template-columns:1fr 1fr;gap:40px}}
+  .invest-block .invest-label{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:12px}
+  .invest-amount{font-family:"Fraunces",serif;font-size:46px;font-weight:500;line-height:1;letter-spacing:-0.02em;margin-bottom:8px}
+  .invest-amount span{font-size:18px;color:var(--accent-soft)}
+  .invest-detail{font-size:14px;color:var(--paper-2);opacity:0.85;max-width:34ch}
+  .invest-divide{height:1px;background:rgba(250,247,242,0.16);margin:4px 0}
+  @media(min-width:640px){.invest-divide{width:1px;height:auto;margin:0}}
+
+  .callout{background:var(--highlight);padding:20px 24px;border-radius:8px;margin:24px 0;border-left:4px solid var(--accent)}
+  .callout p{margin:0;font-size:15px;color:var(--ink-soft);line-height:1.55}
+  .callout strong{color:var(--ink)}
+  .callout p + p{margin-top:6px}
+
+  /* Placeholder (proof point to come) */
+  .placeholder{margin-top:28px;padding:40px 32px;border:1.5px dashed var(--muted);border-radius:8px;background:var(--paper-2);text-align:center}
+  .placeholder .ph-label{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px}
+  .placeholder p{font-family:"Archivo",sans-serif;font-weight:700;font-size:17px;color:var(--ink-soft);max-width:54ch;margin:0 auto}
+
+  .epilogue p{font-size:17px;line-height:1.6;color:var(--ink-soft);max-width:62ch;margin-bottom:16px}
+  .signoff{margin-top:40px;font-size:16px;color:var(--ink-soft)}
+  .signoff strong{display:block;font-family:"Archivo",sans-serif;color:var(--ink);font-weight:800;margin-top:4px}
+  footer{background:var(--jet);color:var(--on-dark);padding:40px 0 56px;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%)}
+  footer > *{max-width:800px;margin-left:auto;margin-right:auto}
+  footer p{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:0.06em;color:var(--on-dark-faint)}
+
+  .reveal{opacity:0;transform:translateY(16px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .cover .eyebrow,.cover h1,.cover .lede,.cover-meta{transform:translateY(14px)}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none}.cover .eyebrow,.cover h1,.cover .lede,.cover-meta{transform:none;opacity:1}}
+
+  @media(max-width:640px){
+    .page{padding:0 22px}
+    .cover{padding:60px 0 44px}
+    .invest{padding:30px 26px}
+  }
+  svg text{font-family:"Instrument Sans",sans-serif}
+</style>
+<body>
+
+<div class="page">
+
+  <header class="cover">
+    <div class="eyebrow">Workshop AI &middot; For Shaun &middot; Kiewa Valley Spring Water</div>
+    <h1>Find new customers <em>while it's hot.</em></h1>
+    <p class="lede">We'll set up Grok for Kiewa, build your first three lead-gen plays with you, and train you to use it right across the business. Fixed price, and set up safely.</p>
+    <div class="cover-meta">
+      <div><span>Prepared by</span><strong>Justin Watts</strong></div>
+      <div><span>Date</span><strong>December 2026</strong></div>
+      <div><span>Start</span><strong>Mid-January</strong></div>
+      <div><span>Phase 1</span><strong>$4,000 + GST</strong></div>
+    </div>
+  </header>
+
+  <section class="reveal">
+    <h2><span class="num">01 &middot; What you get</span>Four things.</h2>
+
+    <div class="gate">
+      <div class="q"><div class="qn">1</div><div><h4>Grok, set up for you</h4><p>Agents set up for Kiewa: your products, your prices, your service areas.</p></div></div>
+      <div class="q"><div class="qn">2</div><div><h4>Training</h4><p>We walk you through exactly how to run it, change plays and add new ones. We also show you how to use Grok safely across the rest of your business, not just marketing (ideas in section 04).</p></div></div>
+      <div class="q"><div class="qn">3</div><div><h4>Your first three plays</h4><p>Lead-gen approaches we choose and build with you. Change or add to them any time.</p></div></div>
+      <div class="q"><div class="qn">4</div><div><h4>Set up safely</h4><p>We buy a separate campaign domain, set it up and warm it up, so your main email is never at risk. Nothing connects to ARS, MYOB or payments.</p></div></div>
+    </div>
+
+    <p class="intro" style="margin-top:28px">As you said, people buy water when it's hot. We suggest we start sending mid-January.</p>
+
+    <div class="callout">
+      <p><strong>A win either way.</strong> However the first campaigns go, you keep Grok set up for your business, the know-how to use it safely well beyond marketing, and a safe way to email new prospects. Point it at the next idea whenever you like.</p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2><span class="num">02 &middot; How it works</span>Grok finds. You approve.</h2>
+    <p class="intro">Grok does the legwork each week. Nothing sends until you OK it.</p>
+
+    <div class="dia">
+      <svg viewBox="0 0 760 730" role="img" aria-label="Phase 1 flow across three lanes. Grok builds lists for your first three plays from a one-off export of your run map and drafts the approach. Shaun approves each batch, emails go from a separate campaign domain and replies land in one sheet. New accounts join your runs, and a weekly scorecard feeds back into what Grok does next. ARS, MYOB and payments are not connected.">
+        <line x1="260" y1="44" x2="260" y2="700" stroke="#F2F4F3" stroke-width="0.75" opacity="0.18"/>
+        <line x1="520" y1="44" x2="520" y2="700" stroke="#F2F4F3" stroke-width="0.75" opacity="0.18"/>
+        <text x="140" y="32" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" letter-spacing="0.06em" fill="rgba(242,244,243,0.78)" font-weight="600">GROK &middot; THE LEGWORK</text>
+        <text x="390" y="32" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" letter-spacing="0.06em" fill="rgba(242,244,243,0.78)" font-weight="600">SHAUN &middot; YOUR CALL</text>
+        <text x="630" y="32" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" letter-spacing="0.06em" fill="rgba(242,244,243,0.78)" font-weight="600">YOUR BUSINESS</text>
+
+        <rect x="540" y="56" width="180" height="60" rx="7" fill="#F2F4F3" stroke="#22333B" stroke-width="1.4"/>
+        <text x="630" y="80" text-anchor="middle" font-family="Archivo,sans-serif" font-size="13.5" font-weight="700" fill="#22333B">ARS &middot; MYOB &middot; payments</text>
+        <text x="630" y="99" text-anchor="middle" font-size="11.5" fill="#5A6670">No live connection</text>
+
+        <line x1="540" y1="82" x2="242" y2="82" stroke="rgba(242,244,243,0.55)" stroke-width="1.3" stroke-dasharray="4 4"/>
+        <polygon points="242,82 249,78.5 249,85.5" fill="rgba(242,244,243,0.55)"/>
+        <text x="390" y="72" text-anchor="middle" font-size="11.5" fill="rgba(242,244,243,0.78)" font-weight="600">One-off export, addresses only</text>
+
+        <rect x="40" y="56" width="200" height="52" rx="7" fill="#F2F4F3" stroke="#22333B" stroke-width="1.4"/>
+        <text x="140" y="78" text-anchor="middle" font-family="Archivo,sans-serif" font-size="13.5" font-weight="700" fill="#22333B">Your run map</text>
+        <text x="140" y="96" text-anchor="middle" font-size="11.5" fill="#5A6670">Suburbs and drop points</text>
+
+        <line x1="140" y1="108" x2="140" y2="126" stroke="rgba(242,244,243,0.55)" stroke-width="1.3"/>
+        <polygon points="140,126 136.5,119 143.5,119" fill="rgba(242,244,243,0.55)"/>
+
+        <rect x="40" y="128" width="200" height="56" rx="7" fill="#E7DED5" stroke="#A9927D" stroke-width="1.5"/>
+        <text x="140" y="151" text-anchor="middle" font-family="Archivo,sans-serif" font-size="13.5" font-weight="700" fill="#8A7460">Workplaces on the run</text>
+        <text x="140" y="170" text-anchor="middle" font-size="11.5" fill="#5A6670">Businesses near your drops</text>
+
+        <line x1="140" y1="184" x2="140" y2="198" stroke="#A9927D" stroke-width="1.3"/>
+        <polygon points="140,198 136.5,191 143.5,191" fill="#8A7460"/>
+
+        <rect x="40" y="200" width="200" height="56" rx="7" fill="#E7DED5" stroke="#A9927D" stroke-width="1.5"/>
+        <text x="140" y="223" text-anchor="middle" font-family="Archivo,sans-serif" font-size="13.5" font-weight="700" fill="#8A7460">Construction sites</text>
+        <text x="140" y="242" text-anchor="middle" font-size="11.5" fill="#5A6670">New permits and DAs, weekly</text>
+
+        <line x1="140" y1="256" x2="140" y2="270" stroke="#A9927D" stroke-width="1.3"/>
+        <polygon points="140,270 136.5,263 143.5,263" fill="#8A7460"/>
+
+        <rect x="40" y="272" width="200" height="56" rx="7" fill="#E7DED5" stroke="#A9927D" stroke-width="1.5"/>
+        <text x="140" y="295" text-anchor="middle" font-family="Archivo,sans-serif" font-size="13.5" font-weight="700" fill="#8A7460">Hard-to-reach areas</text>
+        <text x="140" y="314" text-anchor="middle" font-size="11.5" fill="#5A6670">Where others take weeks</text>
+
+        <line x1="140" y1="328" x2="140" y2="346" stroke="#A9927D" stroke-width="1.3"/>
+        <polygon points="140,346 136.5,339 143.5,339" fill="#8A7460"/>
+
+        <rect x="40" y="348" width="200" height="56" rx="7" fill="#F2F4F3" stroke="#A9927D" stroke-width="1.5"/>
+        <text x="140" y="371" text-anchor="middle" font-family="Archivo,sans-serif" font-size="13.5" font-weight="700" fill="#22333B">Drafts the approach</text>
+        <text x="140" y="390" text-anchor="middle" font-size="11.5" fill="#5A6670">Email plus one-page offer</text>
+
+        <line x1="240" y1="376" x2="278" y2="376" stroke="#A9927D" stroke-width="1.3"/>
+        <polygon points="278,376 271,372.5 271,379.5" fill="#8A7460"/>
+
+        <rect x="280" y="348" width="220" height="56" rx="7" fill="#F2F4F3" stroke="#A9927D" stroke-width="1.6"/>
+        <text x="390" y="371" text-anchor="middle" font-family="Archivo,sans-serif" font-size="13.5" font-weight="700" fill="#22333B">You approve on Monday</text>
+        <text x="390" y="390" text-anchor="middle" font-size="11.5" fill="#5A6670">Edit or bin. About 15 minutes.</text>
+
+        <line x1="390" y1="404" x2="390" y2="422" stroke="rgba(242,244,243,0.55)" stroke-width="1.3"/>
+        <polygon points="390,422 386.5,415 393.5,415" fill="rgba(242,244,243,0.55)"/>
+
+        <rect x="280" y="424" width="220" height="52" rx="7" fill="#F2F4F3" stroke="#22333B" stroke-width="1.4"/>
+        <text x="390" y="446" text-anchor="middle" font-family="Archivo,sans-serif" font-size="13.5" font-weight="700" fill="#22333B">Sent from a campaign domain</text>
+        <text x="390" y="464" text-anchor="middle" font-size="11.5" fill="#5A6670">Your main email stays safe</text>
+
+        <line x1="390" y1="476" x2="390" y2="494" stroke="rgba(242,244,243,0.55)" stroke-width="1.3"/>
+        <polygon points="390,494 386.5,487 393.5,487" fill="rgba(242,244,243,0.55)"/>
+
+        <rect x="280" y="496" width="220" height="52" rx="7" fill="#F2F4F3" stroke="#22333B" stroke-width="1.4"/>
+        <text x="390" y="518" text-anchor="middle" font-family="Archivo,sans-serif" font-size="13.5" font-weight="700" fill="#22333B">Replies into one sheet</text>
+        <text x="390" y="536" text-anchor="middle" font-size="11.5" fill="#5A6670">Nothing lost mid-peak</text>
+
+        <line x1="390" y1="548" x2="390" y2="566" stroke="rgba(242,244,243,0.55)" stroke-width="1.3"/>
+        <polygon points="390,566 386.5,559 393.5,559" fill="rgba(242,244,243,0.55)"/>
+
+        <rect x="280" y="568" width="220" height="52" rx="7" fill="#F2F4F3" stroke="#A9927D" stroke-width="1.6"/>
+        <text x="390" y="590" text-anchor="middle" font-family="Archivo,sans-serif" font-size="13.5" font-weight="700" fill="#22333B">You quote and sign up</text>
+        <text x="390" y="608" text-anchor="middle" font-size="11.5" fill="#5A6670">Same as any enquiry</text>
+
+        <line x1="500" y1="594" x2="538" y2="594" stroke="#A9927D" stroke-width="1.3"/>
+        <polygon points="538,594 531,590.5 531,597.5" fill="#8A7460"/>
+
+        <rect x="540" y="568" width="180" height="52" rx="7" fill="#E7DED5" stroke="#A9927D" stroke-width="1.7"/>
+        <text x="630" y="590" text-anchor="middle" font-family="Archivo,sans-serif" font-size="13.5" font-weight="700" fill="#8A7460">New customer</text>
+        <text x="630" y="608" text-anchor="middle" font-size="11.5" fill="#5A6670">Added to a run</text>
+
+        <line x1="630" y1="620" x2="630" y2="638" stroke="#A9927D" stroke-width="1.3"/>
+        <polygon points="630,638 626.5,631 633.5,631" fill="#8A7460"/>
+
+        <rect x="540" y="640" width="180" height="52" rx="7" fill="#F2F4F3" stroke="#A9927D" stroke-width="1.5"/>
+        <text x="630" y="662" text-anchor="middle" font-family="Archivo,sans-serif" font-size="13.5" font-weight="700" fill="#22333B">Weekly scorecard</text>
+        <text x="630" y="680" text-anchor="middle" font-size="11.5" fill="#5A6670">Found, sent, replied, signed</text>
+
+        <path d="M540 666 L530 666 L530 712 L20 712 L20 156 L38 156" fill="none" stroke="#A9927D" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <polygon points="38,156 31,152.5 31,159.5" fill="#8A7460"/>
+        <text x="40" y="652" font-size="11.5" fill="#C9B8A6" font-weight="600" font-style="italic">Every week, what gets</text>
+        <text x="40" y="670" font-size="11.5" fill="#C9B8A6" font-weight="600" font-style="italic">replies gets more volume.</text>
+        <text x="40" y="688" font-size="11.5" fill="#C9B8A6" font-weight="600" font-style="italic">What doesn't gets cut.</text>
+      </svg>
+      <div class="dia-cap">Phase 1 &middot; Grok does the legwork, you make the call</div>
+    </div>
+  </section>
+
+  <section class="reveal dark">
+    <h2><span class="num">03 &middot; The plays</span>Your first three plays.</h2>
+    <p class="intro">We choose them together. For example:</p>
+
+    <div class="gate">
+      <div class="q"><div class="qn">1</div><div><h4>Workplaces on the run</h4><p>H&amp;S and purchasing managers at businesses near your existing drops.</p></div></div>
+      <div class="q"><div class="qn">2</div><div><h4>Construction sites</h4><p>New permits and development applications each week. Sites need water from day one.</p></div></div>
+      <div class="q"><div class="qn">3</div><div><h4>Hard-to-reach areas</h4><p>Businesses away from the big national suppliers' branches, where delivery can take two to three weeks. Local and fast wins here.</p></div></div>
+      <div class="q"><div class="qn">4</div><div><h4>Something else</h4><p>Any group with a list behind it: an industry, a suburb, a season.</p></div></div>
+    </div>
+    <p class="gate-note">These are starting points, not a fixed list. You can change, swap or add plays any time, and we'll show you exactly how.</p>
+  </section>
+
+  <section class="reveal">
+    <h2><span class="num">04 &middot; Beyond outbound</span>More ways to use Grok.</h2>
+    <p class="intro">Cold email is one use. In training we'll show you how to set up others like these, and you'll think of more. None of them need access to ARS, MYOB or payments.</p>
+    <div class="three">
+      <div><div class="bar"></div><h3>Monday heat check</h3><p>The week's forecast for Melbourne and Albury-Wodonga, with a nudge to brief your marketing team and load extra bottles before a hot spell.</p></div>
+      <div><div class="bar"></div><h3>Seasons and events</h3><p>Harvests, festivals and sports carnivals in your areas that will need water, flagged weeks ahead.</p></div>
+      <div><div class="bar"></div><h3>Tender alerts</h3><p>A weekly scan of council, school and government tenders for drinking water and cooler supply.</p></div>
+      <div><div class="bar"></div><h3>Quotes, fast</h3><p>Send the details of a site or office enquiry and get a drafted quote and email from your price list.</p></div>
+      <div><div class="bar"></div><h3>Competitor watch</h3><p>What competitors are charging, offering and being reviewed for, with a note when something changes.</p></div>
+      <div><div class="bar"></div><h3>Driver guides</h3><p>Your know-how turned into induction notes and route checklists, ready for the next Melbourne truck.</p></div>
+    </div>
+  </section>
+
+  <section class="reveal dark">
+    <h2><span class="num">05 &middot; The path</span>Start with new customers.</h2>
+    <p class="intro">Fixed price, no retainer. Each phase is your call.</p>
+
+    <div class="steps">
+      <div class="step first">
+        <div class="step-n">1</div>
+        <div>
+          <div class="step-head"><h3>Find new customers</h3><span class="tag">Phase 1 &middot; $4,000 + GST</span></div>
+          <p>Grok set up, training (including everyday uses like the ones above), your first three plays and safe sending, plus four weeks of support after go-live.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">2</div>
+        <div>
+          <div class="step-head"><h3>Admin that types itself</h3><span class="tag">Phase 2 &middot; after peak</span></div>
+          <p>Shopify orders into MYOB, supply agreements read in, and a price check on invoices before they go out.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">3</div>
+        <div>
+          <div class="step-head"><h3>An AI-leveraged business</h3><span class="tag">Bigger swings</span></div>
+          <p>Automatic checks across your customer data, weather-based forecasting to time marketing and stock, and plain-English answers from your MYOB and ARS data.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2><span class="num">06 &middot; The first step</span>Phase 1, in detail.</h2>
+    <p class="intro">Kick-off before Christmas. We buy the campaign domain straight away and warm it up over the break (two to three weeks). Live mid-January. Ad hoc support for the four weeks after go-live.</p>
+
+    <div class="scope">
+      <div class="scope-col in">
+        <h4>Included</h4>
+        <ul>
+          <li>Grok set up for Kiewa</li>
+          <li>Training: running your plays, plus everyday uses across the business</li>
+          <li>Your first three plays, chosen with you</li>
+          <li>Campaign domain bought, set up and warmed up (first month of warm-up included)</li>
+          <li>One-off ARS export (names and addresses only)</li>
+          <li>One sheet for every reply, plus a weekly scorecard</li>
+          <li>Bonus: a list of address errors in your data</li>
+          <li>Ad hoc support for four weeks after go-live</li>
+        </ul>
+      </div>
+      <div class="scope-col out">
+        <h4>Not included</h4>
+        <ul>
+          <li>Connections to ARS, MYOB or payments</li>
+          <li>Shopify to MYOB (Phase 2)</li>
+          <li>Phone follow-up and quoting</li>
+          <li>Paid ads</li>
+          <li>Running costs (below), billed to you</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>Running costs, paid directly by you.</strong></p>
+      <p>Grok (Premium seat, includes Grok Bot): US$30 a month.</p>
+      <p>Campaign mailbox (one Google Workspace mailbox): A$11.80 a month.</p>
+      <p>Warm-up tool: first month included. Only needed again if deliverability drops.</p>
+      <p>Campaign domain: first year included, then about A$23 a year.</p>
+    </div>
+
+    <div class="callout">
+      <p><strong>What we measure.</strong> Businesses found, emails sent, replies, quotes and new accounts. We set the target together at kick-off.</p>
+    </div>
+  </section>
+
+  <section class="epilogue reveal dark">
+    <h2><span class="num">07 &middot; What comes next</span>How this starts.</h2>
+    <p>Say yes before Christmas and we'll book a 30-minute kick-off. A new email domain needs two to three weeks to warm up before it sends, so starting then keeps your first emails on track for mid-January.</p>
+    <div class="signoff">
+      <strong>Justin Watts, Workshop AI</strong>
+    </div>
+  </section>
+
+  <footer>
+    <p>Workshop AI &middot; Melbourne &middot; Prepared for Kiewa Valley Spring Water &middot; December 2026</p>
+  </footer>
+
+</div>
+
+<script>
+  (function(){
+    var els=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:0.1,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(e){io.observe(e);});
+  })();
+</script>
+
+</body>
+</html>
