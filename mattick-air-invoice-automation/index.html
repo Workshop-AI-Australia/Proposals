@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Workshop AI · invoice automation for Mattick Air</title>
+<meta name="claude:search" content="Draft proposal from Workshop AI to Mattick Air for automating delivery of approved service invoices out of SimPro. Shows what is covered by route, a fixed price with priced options, open items and what is needed from Mattick. Dark and light banded page with a flow diagram, a coverage chart and tables." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#F2F4F3;--paper-2:#E7E9E8;--paper-warm:#E9EBEA;
+    --ink:#22333B;--ink-soft:#5A6670;--ink-faint:#8C969D;
+    --accent:#A9927D;--accent-deep:#8A7460;--accent-soft:#D8C9BA;
+    --jet:#22333B;--jet-2:#2C3F49;
+    --muted:#C9CDCB;--line:rgba(34,51,59,0.12);--line-soft:#DDE0DF;
+    --on-dark:#F2F4F3;--on-dark-soft:rgba(242,244,243,0.74);--on-dark-faint:rgba(242,244,243,0.5);
+    --highlight:#E7E2DB;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:"Instrument Sans",sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  .page{max-width:880px;margin:0 auto;padding:0 40px}
+  h1,h2,h3{font-family:"Archivo",sans-serif;font-weight:800;line-height:1.05;letter-spacing:-0.01em}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent-deep)}
+
+  /* Cover */
+  .cover{background:var(--jet);color:var(--on-dark);padding:96px 0 64px;border-bottom:none;position:relative;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%)}
+  .cover > *{max-width:800px;margin-left:auto;margin-right:auto}
+  .cover .eyebrow{color:var(--accent);opacity:0;animation:rise .7s ease forwards}
+  .cover h1{color:var(--on-dark);font-size:clamp(38px,6.4vw,66px);font-weight:900;text-transform:uppercase;letter-spacing:-0.01em;margin:22px 0 26px;max-width:15ch;opacity:0;animation:rise .7s ease .08s forwards}
+  .cover h1 em{font-style:normal;color:var(--accent)}
+  .cover .lede{font-size:clamp(18px,2.1vw,21px);color:var(--on-dark-soft);max-width:62ch;opacity:0;animation:rise .7s ease .16s forwards}
+  .cover-meta{margin-top:40px;display:flex;gap:48px;flex-wrap:wrap;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:0.06em;color:var(--on-dark-faint);opacity:0;animation:rise .7s ease .24s forwards}
+  .cover-meta div{display:flex;flex-direction:column;gap:5px}
+  .cover-meta strong{font-family:"Archivo",sans-serif;color:var(--on-dark);font-weight:700}
+
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(26px,3.4vw,38px);font-weight:900;text-transform:uppercase;margin-bottom:18px;max-width:24ch}
+  h2 .num{display:flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:500;color:var(--accent-deep);letter-spacing:0.1em;margin-bottom:12px;text-transform:uppercase}
+  h2 .num::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+  .intro{font-size:18px;color:var(--ink-soft);max-width:64ch;margin-bottom:8px}
+  .intro + .intro{margin-top:14px}
+
+  /* Dark band sections */
+  .dark{background:var(--jet);color:var(--on-dark);border-bottom:none;position:relative;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%)}
+  .dark > *{max-width:800px;margin-left:auto;margin-right:auto}
+  .dark h2{color:var(--on-dark)}
+  .dark h2 .num{color:var(--accent)}
+  .dark .intro{color:var(--on-dark-soft)}
+  .dark .gate-note{color:var(--on-dark-soft)}
+  .dark .q{background:rgba(242,244,243,0.05);border-color:rgba(242,244,243,0.16)}
+  .dark .q .qn{color:var(--accent)}
+  .dark .q h4{color:var(--on-dark)}
+  .dark .q p{color:var(--on-dark-soft)}
+  .dark .epilogue p, .dark.epilogue p{color:var(--on-dark-soft)}
+  .dark .signoff{color:var(--on-dark-soft)}
+  .dark .signoff strong{color:var(--on-dark)}
+  .dark-wrap{background:var(--jet)}
+
+  /* Diagram frame */
+  .dia{margin:36px 0 8px;padding:32px 28px;background:var(--jet);border:1px solid rgba(242,244,243,0.12);border-radius:8px}
+  .dia svg{width:100%;height:auto;display:block;max-width:760px;margin:0 auto}
+  .dia-cap{text-align:center;margin-top:18px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--on-dark-faint);letter-spacing:0.08em;text-transform:uppercase}
+
+  /* Scene / pull */
+  .scene{display:grid;grid-template-columns:1fr;gap:0;background:var(--paper-2);border-left:4px solid var(--accent);padding:28px 32px;margin:32px 0;border-radius:4px}
+  .scene .scene-label{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:12px;font-weight:500}
+  .scene p{font-family:"Archivo",sans-serif;font-weight:700;font-size:18px;line-height:1.45;color:var(--ink);max-width:none}
+  .scene p + p{margin-top:10px}
+
+  /* Three-col */
+  .three{display:grid;grid-template-columns:1fr;gap:28px;margin-top:32px}
+  @media(min-width:760px){.three{grid-template-columns:repeat(3,1fr);gap:32px}}
+  .three .bar{width:34px;height:3px;background:var(--accent);margin-bottom:14px}
+  .three h3{font-size:18px;font-weight:800;margin-bottom:8px}
+  .three p{font-size:15px;color:var(--ink-soft)}
+
+  /* Gate (four questions) */
+  .gate{display:grid;grid-template-columns:1fr;gap:14px;margin-top:32px}
+  @media(min-width:680px){.gate{grid-template-columns:repeat(2,1fr);gap:16px}}
+  .q{background:var(--paper);border:1px solid var(--line-soft);border-radius:8px;padding:20px 22px;display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:start}
+  .q .qn{font-family:"Archivo",sans-serif;font-size:24px;font-weight:900;color:var(--accent-deep);line-height:1}
+  .q h4{font-family:"Archivo",sans-serif;font-size:16px;font-weight:800;margin-bottom:3px}
+  .q p{font-size:14.5px;color:var(--ink-soft);margin:0}
+  .gate-note{margin-top:18px;font-size:15px;color:var(--ink-soft);font-style:italic;max-width:64ch}
+
+  /* Steps (units of work) */
+  .steps{margin-top:32px;display:grid;grid-template-columns:1fr;gap:0}
+  .step{display:grid;grid-template-columns:46px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+  @media(min-width:720px){.step{grid-template-columns:60px 1fr;gap:28px}}
+  .step:last-child{border-bottom:1px solid var(--line)}
+  .step-n{font-family:"Archivo",sans-serif;font-weight:900;font-size:19px;color:var(--jet);width:46px;height:46px;border:2px solid var(--jet);border-radius:50%;display:flex;align-items:center;justify-content:center}
+  @media(min-width:720px){.step-n{width:60px;height:60px;font-size:24px}}
+  .step.first .step-n{border-color:var(--accent);color:var(--accent-deep);background:rgba(169,146,125,0.12)}
+  .step-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:6px}
+  .step h3{font-size:clamp(19px,2.3vw,23px);font-weight:800;text-transform:uppercase;letter-spacing:-0.005em}
+  .step .tag{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:4px 9px;color:var(--jet);border:1px solid var(--muted);border-radius:4px}
+  .step.first .tag{color:var(--accent-deep);border-color:var(--accent);background:rgba(169,146,125,0.12)}
+  .step p{font-size:15.5px;color:var(--ink-soft);max-width:62ch}
+
+  /* Scope */
+  .scope{display:grid;grid-template-columns:1fr;gap:28px;margin-top:28px}
+  @media(min-width:680px){.scope{grid-template-columns:1fr 1fr;gap:32px}}
+  .scope-col h4{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px;font-weight:500}
+  .scope-col.in h4{color:var(--accent-deep)}
+  .scope-col.out h4{color:var(--ink-faint)}
+  .scope-col ul{list-style:none}
+  .scope-col li{padding:9px 0 9px 22px;font-size:15px;color:var(--ink-soft);border-top:1px solid var(--line-soft);position:relative;line-height:1.5}
+  .scope-col li:last-child{border-bottom:1px solid var(--line-soft)}
+  .scope-col.in li::before{content:"+";position:absolute;left:0;color:var(--accent-deep);font-weight:700}
+  .scope-col.out li::before{content:"\2013";position:absolute;left:0;color:var(--ink-faint)}
+
+  /* Investment */
+  .invest{background:var(--ink);color:var(--paper);padding:40px 44px;border-radius:4px;margin:32px 0}
+  .invest-row{display:grid;grid-template-columns:1fr;gap:28px}
+  @media(min-width:640px){.invest-row{grid-template-columns:1fr 1fr;gap:40px}}
+  .invest-block .invest-label{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:12px}
+  .invest-amount{font-family:"Archivo",sans-serif;font-size:46px;font-weight:500;line-height:1;letter-spacing:-0.02em;margin-bottom:8px}
+  .invest-amount span{font-size:18px;color:var(--accent-soft)}
+  .invest-detail{font-size:14px;color:var(--paper-2);opacity:0.85;max-width:34ch}
+  .invest-divide{height:1px;background:rgba(250,247,242,0.16);margin:4px 0}
+  @media(min-width:640px){.invest-divide{width:1px;height:auto;margin:0}}
+
+  .callout{background:var(--highlight);padding:20px 24px;border-radius:8px;margin:24px 0;border-left:4px solid var(--accent)}
+  .callout p{margin:0;font-size:15px;color:var(--ink-soft);line-height:1.55}
+  .callout strong{color:var(--ink)}
+
+  /* Placeholder (proof point to come) */
+  .placeholder{margin-top:28px;padding:40px 32px;border:1.5px dashed var(--muted);border-radius:8px;background:var(--paper-2);text-align:center}
+  .placeholder .ph-label{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px}
+  .placeholder p{font-family:"Archivo",sans-serif;font-weight:700;font-size:17px;color:var(--ink-soft);max-width:54ch;margin:0 auto}
+
+  .epilogue p{font-size:17px;line-height:1.6;color:var(--ink-soft);max-width:62ch;margin-bottom:16px}
+  .signoff{margin-top:40px;font-size:16px;color:var(--ink-soft)}
+  .signoff strong{display:block;font-family:"Archivo",sans-serif;color:var(--ink);font-weight:800;margin-top:4px}
+  footer{background:var(--jet);color:var(--on-dark);padding:40px 0 56px;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%)}
+  footer > *{max-width:800px;margin-left:auto;margin-right:auto}
+  footer p{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:0.06em;color:var(--on-dark-faint)}
+
+  .reveal{opacity:0;transform:translateY(16px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .cover .eyebrow,.cover h1,.cover .lede,.cover-meta{transform:translateY(14px)}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none}.cover .eyebrow,.cover h1,.cover .lede,.cover-meta{transform:none;opacity:1}}
+
+  @media(max-width:640px){
+    .page{padding:0 22px}
+    .cover{padding:60px 0 44px}
+    .invest{padding:30px 26px}
+  }
+  svg text{font-family:"Instrument Sans",sans-serif}
+
+  /* --- additions for this document: stats, bars, tables, options (same three colours) --- */
+  p.body{font-size:16px;color:var(--ink-soft);max-width:66ch;margin-top:12px}
+  .dark p.body{color:var(--on-dark-soft);max-width:800px;margin-top:26px}
+  .dark.epilogue p{max-width:800px}
+  .stats{display:grid;grid-template-columns:1fr;gap:14px;margin-top:28px}
+  @media(min-width:680px){.stats{grid-template-columns:repeat(3,1fr)}}
+  .stat{border:1px solid rgba(242,244,243,0.16);background:rgba(242,244,243,0.05);border-radius:8px;padding:20px 22px}
+  .stat .v{font-family:"Archivo",sans-serif;font-weight:900;font-size:40px;line-height:1;color:var(--on-dark)}
+  .stat .v small{font-size:18px;font-weight:800;color:var(--accent)}
+  .stat .l{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  .stat .d{font-size:14px;color:var(--on-dark-soft);margin-top:8px;line-height:1.45}
+  .bars{margin-top:26px;display:grid;gap:10px}
+  .bar-row{display:grid;grid-template-columns:150px 1fr 150px;gap:14px;align-items:center;font-size:14px}
+  .bar-row .n{color:var(--on-dark);font-weight:600}
+  .bar-row .t{height:14px;border-radius:0 4px 4px 0;background:var(--accent)}
+  .bar-row .t.lt{background:var(--on-dark)}
+  .bar-row .t.opt{background:transparent;border:1.5px dashed var(--accent)}
+  .bar-row .c{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--on-dark-soft);text-align:right}
+  .bar-track{border-left:1px solid rgba(242,244,243,0.3)}
+  @media(max-width:640px){.bar-row{grid-template-columns:104px 1fr 92px;font-size:12.5px}}
+  table.t{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px}
+  table.t th{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;text-align:left;color:var(--accent-deep);padding:0 12px 10px 0;border-bottom:2px solid var(--ink)}
+  table.t td{padding:13px 12px 13px 0;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--ink-soft);line-height:1.45}
+  table.t td strong{color:var(--ink)}
+  table.t td.r, table.t th.r{text-align:right;padding-right:0;white-space:nowrap}
+  table.t tr.total td{border-top:2px solid var(--ink);border-bottom:none;color:var(--ink);font-family:"Archivo",sans-serif;font-weight:800}
+  .dark table.t th{color:var(--accent);border-bottom-color:rgba(242,244,243,0.5)}
+  .dark table.t td{color:var(--on-dark-soft);border-bottom-color:rgba(242,244,243,0.14)}
+  .dark table.t td strong{color:var(--on-dark)}
+  .chip{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;padding:3px 8px;border-radius:4px;border:1px solid var(--accent);color:var(--accent);white-space:nowrap}
+  .chip.wait{border-style:dashed}
+  .chip.done{background:var(--accent);color:var(--jet)}
+  .price{display:grid;grid-template-columns:1fr;gap:0;background:var(--jet);color:var(--on-dark);border-radius:8px;padding:30px 32px;margin-top:28px}
+  @media(min-width:680px){.price{grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}}
+  .price .pl{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  .price .pv{font-family:"Archivo",sans-serif;font-weight:900;font-size:46px;line-height:1;text-transform:uppercase}
+  .price .pv span{font-size:17px;font-weight:700;color:var(--accent);text-transform:none;margin-left:6px}
+  .price .ps{font-size:15px;color:var(--on-dark-soft);margin-top:10px}
+  .price ul{list-style:none;margin-top:18px}
+  @media(min-width:680px){.price ul{margin-top:0}}
+  .price li{padding:8px 0 8px 20px;position:relative;font-size:14.5px;color:var(--on-dark-soft);border-top:1px solid rgba(242,244,243,0.14)}
+  .price li:first-child{border-top:none}
+  .price li::before{content:"+";position:absolute;left:0;color:var(--accent);font-weight:700}
+  .fine{font-size:13.5px;color:var(--ink-faint);margin-top:16px;max-width:70ch}
+  .dark .fine{color:var(--on-dark-faint)}
+  .asat{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--on-dark-faint);margin-top:6px}
+  .tw{overflow-x:auto}
+  @media(max-width:640px){table.t{font-size:13px}table.t td.r,table.t th.r{white-space:normal}table.t td,table.t th{padding-right:8px}.price .pv{font-size:38px}}
+  @media print{.reveal{opacity:1!important;transform:none!important}section{break-inside:avoid}}
+  section:not(.dark) .stat{border-color:var(--line-soft);background:rgba(34,51,59,0.04)}
+  section:not(.dark) .stat .v{color:var(--jet)}
+  section:not(.dark) .stat .v small, section:not(.dark) .stat .l{color:var(--accent-deep)}
+  section:not(.dark) .stat .d{color:var(--ink-soft)}
+  .dark .dia{background:rgba(242,244,243,0.04);border-color:rgba(242,244,243,0.2)}
+  .dark .scope-col.in h4{color:var(--accent)}
+  .dark .scope-col.out h4{color:var(--on-dark-faint)}
+  .dark .scope-col li{color:var(--on-dark-soft);border-color:rgba(242,244,243,0.14)}
+  .dark .scope-col li:last-child{border-bottom-color:rgba(242,244,243,0.14)}
+  .dark .scope-col.in li::before{color:var(--accent)}
+  .dark .scope-col.out li::before{color:var(--on-dark-faint)}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="cover">
+    <div class="eyebrow">Workshop AI &middot; For Matt &middot; Mattick Air &middot; Draft v10</div>
+    <h1>Invoice <em>automation</em></h1>
+    <p class="lede">Once your team sets a service job to Approved Ready to Invoice, the invoice is raised in SimPro and delivered with its job card and photos.</p>
+    <div class="cover-meta">
+      <div><span>Prepared by</span><strong>Justin Watts</strong></div>
+      <div><span>Date</span><strong>11 December 2026</strong></div>
+      <div><span>Core build</span><strong>$10,000 + GST</strong></div>
+      <div><span>Build starts</span><strong>January 2027</strong></div>
+    </div>
+  </header>
+
+  <section class="reveal">
+    <h2><span class="num">01</span>Coverage</h2>
+    <p class="intro">From 12 months of your SimPro jobs, December 2025 to November 2026, with every Vinnies job invoiced separately as it is now.</p>
+
+    <div class="dia" style="border-color:rgba(242,244,243,0.2)">
+      <svg viewBox="0 0 720 152" role="img" aria-label="About 2,332 paid service invoices a year by route. Email 1,318. Vinnies through Urbanise 345. CHP through VendorCafe 481. Optional portals 188. Email plus Vinnies is 71 percent with no touch. Adding CHP is 92 percent.">
+        <text x="20" y="44" font-family="JetBrains Mono,monospace" font-size="11" letter-spacing="0.04em" fill="rgba(242,244,243,0.78)" font-weight="600">EMAIL &#183; 1,318</text>
+        <text x="403" y="44" font-family="JetBrains Mono,monospace" font-size="11" letter-spacing="0.04em" fill="rgba(242,244,243,0.78)" font-weight="600">VINNIES &#183; 345</text>
+        <text x="505" y="44" font-family="JetBrains Mono,monospace" font-size="11" letter-spacing="0.04em" fill="rgba(242,244,243,0.78)" font-weight="600">CHP &#183; 481</text>
+        <text x="700" y="44" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11" letter-spacing="0.04em" fill="rgba(242,244,243,0.78)" font-weight="600">OPTIONS &#183; 188</text>
+
+        <rect x="20" y="56" width="381" height="34" rx="3" fill="#F2F4F3"><title>Email: 1,318 paid invoices a year (57%)</title></rect>
+        <rect x="403" y="56" width="100" height="34" rx="3" fill="#D8C9BA"><title>Vinnies through Urbanise: about 345 a year (15%)</title></rect>
+        <rect x="505" y="56" width="139" height="34" rx="3" fill="#A9927D"><title>CHP through VendorCafe: 481 a year (21%)</title></rect>
+        <rect x="646.75" y="56.75" width="53" height="32.5" rx="3" fill="none" stroke="#A9927D" stroke-width="1.5" stroke-dasharray="4 3"><title>Tradeshift, Taskflo and myBuildings: 188 a year (8%). Priced as options.</title></rect>
+
+        <line x1="20" y1="102" x2="503" y2="102" stroke="#F2F4F3" stroke-width="1.5"/>
+        <line x1="20" y1="98" x2="20" y2="106" stroke="#F2F4F3" stroke-width="1.5"/><line x1="503" y1="98" x2="503" y2="106" stroke="#F2F4F3" stroke-width="1.5"/>
+        <text x="20" y="120" font-family="Archivo,sans-serif" font-size="13" font-weight="800" fill="#F2F4F3">71% NO TOUCH</text>
+        <line x1="150" y1="130" x2="644" y2="130" stroke="#A9927D" stroke-width="1.5"/>
+        <line x1="644" y1="126" x2="644" y2="134" stroke="#A9927D" stroke-width="1.5"/>
+        <text x="150" y="147" font-family="Archivo,sans-serif" font-size="13" font-weight="800" fill="#D8C9BA">92% WITH THE WEEKLY CHP UPLOAD</text>
+      </svg>
+      <div class="dia-cap">About 2,330 paid service invoices a year &middot; by route</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="l">Paid invoices</div><div class="v">2,144<small> / yr</small></div><div class="d">Delivered by the core build: email, Vinnies and CHP.</div></div>
+      <div class="stat"><div class="l">$0 reports</div><div class="v">466<small> / yr</small></div><div class="d">Job card and photos emailed, invoice closed. Michele's process, automated.</div></div>
+      <div class="stat"><div class="l">Time back for Courtney</div><div class="v">~5<small> h / week</small></div><div class="d">Invoice sending drops from about 6 hours a week to about 1.</div></div>
+    </div>
+
+  </section>
+
+  <section class="reveal dark">
+    <h2><span class="num">02</span>What happens after approval</h2>
+    <p class="intro">Approval stays with your people. Everything after it is fixed rules. AI never decides what to charge.</p>
+
+    <div class="dia">
+      <svg viewBox="0 0 760 420" role="img" aria-label="Flow: a job is set to Approved by your team, checked against rules, invoiced in SimPro, its files gathered, then delivered by email, Urbanise, a VendorCafe batch or as a zero dollar report. It is then marked sent in SimPro and included in a daily summary. Anything that fails a check is held for a person.">
+        <text x="20" y="28" font-family="JetBrains Mono,monospace" font-size="11" letter-spacing="0.06em" fill="rgba(242,244,243,0.78)" font-weight="600">RUNS ONCE A DAY</text>
+
+        <rect x="20" y="46" width="170" height="58" rx="7" fill="#E7DED5" stroke="#A9927D" stroke-width="1.7"/>
+        <text x="105" y="71" text-anchor="middle" font-family="Archivo,sans-serif" font-size="14" font-weight="700" fill="#8A7460">Job set to Approved</text>
+        <text x="105" y="89" text-anchor="middle" font-size="11.5" fill="#5A6670">Your team signs off</text>
+
+        <rect x="215" y="46" width="150" height="58" rx="7" fill="#F2F4F3" stroke="#22333B" stroke-width="1.4"/>
+        <text x="290" y="71" text-anchor="middle" font-family="Archivo,sans-serif" font-size="14" font-weight="700" fill="#22333B">Checked</text>
+        <text x="290" y="89" text-anchor="middle" font-size="11.5" fill="#5A6670">Against your rules</text>
+
+        <rect x="390" y="46" width="160" height="58" rx="7" fill="#F2F4F3" stroke="#22333B" stroke-width="1.4"/>
+        <text x="470" y="71" text-anchor="middle" font-family="Archivo,sans-serif" font-size="14" font-weight="700" fill="#22333B">Invoice raised</text>
+        <text x="470" y="89" text-anchor="middle" font-size="11.5" fill="#5A6670">In SimPro</text>
+
+        <rect x="575" y="46" width="165" height="58" rx="7" fill="#F2F4F3" stroke="#22333B" stroke-width="1.4"/>
+        <text x="657" y="71" text-anchor="middle" font-family="Archivo,sans-serif" font-size="14" font-weight="700" fill="#22333B">Files gathered</text>
+        <text x="657" y="89" text-anchor="middle" font-size="11.5" fill="#5A6670">Invoice, job card, photos</text>
+
+        <g stroke="rgba(242,244,243,0.55)" stroke-width="1.3" fill="rgba(242,244,243,0.55)">
+          <line x1="190" y1="75" x2="213" y2="75"/><polygon points="213,75 206,71.5 206,78.5" stroke="none"/>
+          <line x1="365" y1="75" x2="388" y2="75"/><polygon points="388,75 381,71.5 381,78.5" stroke="none"/>
+          <line x1="550" y1="75" x2="573" y2="75"/><polygon points="573,75 566,71.5 566,78.5" stroke="none"/>
+        </g>
+
+        <line x1="290" y1="104" x2="290" y2="128" stroke="#A9927D" stroke-width="1.3"/>
+        <polygon points="290,130 286.5,123 293.5,123" fill="#A9927D"/>
+        <rect x="215" y="131" width="150" height="44" rx="7" fill="#E7DED5" stroke="#A9927D" stroke-width="1.7"/>
+        <text x="290" y="158" text-anchor="middle" font-family="Archivo,sans-serif" font-size="13" font-weight="700" fill="#8A7460">Held for a person</text>
+
+        <text x="20" y="186" font-family="JetBrains Mono,monospace" font-size="11" letter-spacing="0.06em" fill="rgba(242,244,243,0.78)" font-weight="600">DELIVERED BY ROUTE</text>
+        <g stroke="rgba(242,244,243,0.55)" stroke-width="1.3" fill="none">
+          <polyline points="657,104 657,196 102,196"/>
+          <line x1="102" y1="196" x2="102" y2="226"/><line x1="287" y1="196" x2="287" y2="226"/><line x1="472" y1="196" x2="472" y2="226"/><line x1="657" y1="196" x2="657" y2="226"/>
+        </g>
+        <g fill="rgba(242,244,243,0.55)">
+          <polygon points="102,228 98.5,221 105.5,221"/><polygon points="287,228 283.5,221 290.5,221"/><polygon points="472,228 468.5,221 475.5,221"/><polygon points="657,228 653.5,221 660.5,221"/>
+        </g>
+
+        <g>
+          <rect x="20" y="230" width="165" height="58" rx="7" fill="#F2F4F3" stroke="#A9927D" stroke-width="1.5"/>
+          <text x="102" y="255" text-anchor="middle" font-family="Archivo,sans-serif" font-size="14" font-weight="700" fill="#22333B">Email</text>
+          <text x="102" y="273" text-anchor="middle" font-size="11.5" fill="#5A6670">1,318 a year</text>
+          <rect x="205" y="230" width="165" height="58" rx="7" fill="#F2F4F3" stroke="#A9927D" stroke-width="1.5"/>
+          <text x="287" y="255" text-anchor="middle" font-family="Archivo,sans-serif" font-size="14" font-weight="700" fill="#22333B">Urbanise</text>
+          <text x="287" y="273" text-anchor="middle" font-size="11.5" fill="#5A6670">Vinnies &#183; 345 a year</text>
+          <rect x="390" y="230" width="165" height="58" rx="7" fill="#F2F4F3" stroke="#A9927D" stroke-width="1.5"/>
+          <text x="472" y="255" text-anchor="middle" font-family="Archivo,sans-serif" font-size="14" font-weight="700" fill="#22333B">VendorCafe batch</text>
+          <text x="472" y="273" text-anchor="middle" font-size="11.5" fill="#5A6670">CHP &#183; 481 a year</text>
+          <rect x="575" y="230" width="165" height="58" rx="7" fill="#F2F4F3" stroke="#A9927D" stroke-width="1.5"/>
+          <text x="657" y="255" text-anchor="middle" font-family="Archivo,sans-serif" font-size="14" font-weight="700" fill="#22333B">$0 report</text>
+          <text x="657" y="273" text-anchor="middle" font-size="11.5" fill="#5A6670">Emailed &#183; 466 a year</text>
+        </g>
+
+        <g stroke="rgba(242,244,243,0.55)" stroke-width="1.3" fill="none">
+          <line x1="102" y1="288" x2="102" y2="314"/><line x1="287" y1="288" x2="287" y2="314"/><line x1="472" y1="288" x2="472" y2="314"/><line x1="657" y1="288" x2="657" y2="314"/>
+          <line x1="102" y1="314" x2="657" y2="314"/>
+          <line x1="245" y1="314" x2="245" y2="338"/>
+          <line x1="360" y1="369" x2="398" y2="369"/>
+        </g>
+        <g fill="rgba(242,244,243,0.55)"><polygon points="245,340 241.5,333 248.5,333"/><polygon points="400,369 393,365.5 393,372.5"/></g>
+
+        <rect x="130" y="342" width="230" height="56" rx="7" fill="#F2F4F3" stroke="#22333B" stroke-width="1.4"/>
+        <text x="245" y="366" text-anchor="middle" font-family="Archivo,sans-serif" font-size="14" font-weight="700" fill="#22333B">Marked sent in SimPro</text>
+        <text x="245" y="384" text-anchor="middle" font-size="11.5" fill="#5A6670">Note on the job and the invoice</text>
+        <rect x="402" y="342" width="230" height="56" rx="7" fill="#F2F4F3" stroke="#22333B" stroke-width="1.4"/>
+        <text x="517" y="366" text-anchor="middle" font-family="Archivo,sans-serif" font-size="14" font-weight="700" fill="#22333B">Daily summary to Michele</text>
+        <text x="517" y="384" text-anchor="middle" font-size="11.5" fill="#5A6670">What went, what was held, and why</text>
+      </svg>
+      <div class="dia-cap">After approval &middot; no judgement calls</div>
+    </div>
+
+    <div class="scope">
+      <div class="scope-col in">
+        <h4>Held for a person when</h4>
+        <ul>
+          <li>No order number on a portal customer's job</li>
+          <li>A purchase order has not been receipted</li>
+          <li>No invoice contact is ticked</li>
+          <li>Nothing is ticked to send</li>
+          <li>The customer is not on the route list yet</li>
+        </ul>
+      </div>
+      <div class="scope-col out">
+        <h4>Never invoiced</h4>
+        <ul>
+          <li>Project jobs and progress claims</li>
+          <li>Mattick Air (ARC) Compliance Jobs</li>
+          <li>Warranty, retention and contra jobs you flag</li>
+          <li>Any job already invoiced (SimPro blocks a second)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2><span class="num">03</span>Price</h2>
+
+    <div class="price">
+      <div>
+        <div class="pl">Core build &middot; fixed</div>
+        <div class="pv">$10,000<span>+ GST</span></div>
+        <div class="ps">Email, $0 reports, Vinnies and CHP.</div>
+      </div>
+      <ul>
+        <li>Invoice raised in SimPro from Approved</li>
+        <li>Invoice, job card and ticked photos on every route</li>
+        <li>Holds, daily summary and failure alerts</li>
+        <li>Two-week shadow run before anything sends</li>
+      </ul>
+    </div>
+
+    <div class="tw"><table class="t">
+      <thead><tr><th style="width:22%">How an emailed invoice is sent</th><th style="width:39%">Core build: our sender</th><th style="width:39%">Option A: SimPro's own email</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sent from</strong></td><td>A Mattick Air address, outside SimPro.</td><td>SimPro, the way a user sends it.</td></tr>
+        <tr><td><strong>Recorded in SimPro</strong></td><td>Invoice marked Sent. A note on the job and the invoice: who it went to and when. A copy of the email saved on the job.</td><td>The same, plus an entry in SimPro's email log.</td></tr>
+        <tr><td><strong>Needs</strong></td><td>Nothing extra.</td><td>A SimPro user seat.</td></tr>
+        <tr><td><strong>Price</strong></td><td>Included.</td><td>+$1,000 + GST</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="tw"><table class="t">
+      <thead><tr><th>Option</th><th>Invoices / yr</th><th>Needs</th><th class="r">Price</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A &middot; Send through SimPro's own email</strong><br>Every send shows in SimPro's email log.</td><td>1,318</td><td>A SimPro user seat. See note.</td><td class="r"><strong>+$1,000</strong> + GST</td></tr>
+        <tr><td><strong>B &middot; Tradeshift</strong><br>Charter Hall.</td><td>63</td><td>Your go-ahead.</td><td class="r"><strong>+$2,000</strong> + GST</td></tr>
+        <tr><td><strong>C &middot; Taskflo</strong><br>Colliers.</td><td>54</td><td>Taskflo's written OK.</td><td class="r"><strong>+$1,000</strong> + GST</td></tr>
+        <tr><td><strong>D &middot; myBuildings</strong><br>Fitzroys, Savills, Chelsea House.</td><td>71</td><td>Core Vision's written OK.</td><td class="r"><strong>+$2,000</strong> + GST</td></tr>
+        <tr class="total"><td>Core plus all four</td><td>2,332</td><td></td><td class="r">$16,000 + GST</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="callout">
+      <p><strong>Option A note.</strong> SimPro has no way to send an invoice through its API, so this uses a script on a SimPro login. SimPro's terms do not name it. They allow 10 business days to fix a breach. If SimPro objects, we switch to our own sender, with a note and a copy of the email on the job.</p>
+    </div>
+
+    <p class="fine">Options C and D are built only on a written yes from the platform. No yes, no charge. Not included: project invoices and progress claims, checks before approval, the Xero export, your SimPro clean-up. Upkeep after go-live is 1 to 2 hours a month.</p>
+  </section>
+
+  <section class="reveal dark">
+    <h2><span class="num">04</span>Open items</h2>
+    <div class="asat">As at 11 December 2026 &middot; updated as answers land</div>
+
+    <div class="tw"><table class="t">
+      <thead><tr><th>#</th><th>Item</th><th>Outcomes</th><th>Closed by</th><th class="r">Status</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1</strong></td><td><strong>Send route</strong><br>SimPro's own email (option A) or our sender.</td><td>Option A adds $1,000 + GST.</td><td>Matt</td><td class="r"><span class="chip">Open</span></td></tr>
+        <tr><td><strong>2</strong></td><td><strong>Tradeshift</strong> (option B)</td><td>In or out.</td><td>Matt</td><td class="r"><span class="chip">Open</span></td></tr>
+        <tr><td><strong>3</strong></td><td><strong>Taskflo</strong> (option C)</td><td>Written OK, or stays manual.</td><td>Taskflo. Asked 11 Dec</td><td class="r"><span class="chip wait">Waiting</span></td></tr>
+        <tr><td><strong>4</strong></td><td><strong>myBuildings</strong> (option D)</td><td>Written OK, or stays manual.</td><td>Core Vision. Asked 3 Dec, chased 11 Dec</td><td class="r"><span class="chip wait">Waiting</span></td></tr>
+      </tbody>
+    </table></div>
+  <div class="signoff"><strong>Justin Watts, Workshop AI</strong></div>
+  </section>
+
+  <footer>
+    <p>Workshop AI &middot; Melbourne &middot; Prepared for Mattick Air &middot; Draft v10 &middot; 11 December 2026</p>
+  </footer>
+
+</div>
+<script>
+  (function(){
+    var els=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:0.05,rootMargin:'0px 0px -4% 0px'});
+    els.forEach(function(e){io.observe(e);});
+  })();
+</script>
+</body>
+</html>
