@@ -594,7 +594,7 @@ const voteURL=location.origin+location.pathname+'?vote';
 $('joinurl').textContent=voteURL.replace(/^https?:\/\//,'');
 function drawQR(){if(window.QRCode)document.querySelectorAll('.qrc').forEach(el=>{el.innerHTML='';new QRCode(el,{text:voteURL,width:320,height:320,colorDark:'#151413',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})});}
 onData(()=>{const n=S.join.size;$('joinN').textContent=n+' in';$('joined').textContent=n;
-  const names=$('names');const have=new Set([...names.children].map(c=>c.dataset.id));
+  const names=$('names');if(names.children.length>S.join.size)names.innerHTML='';const have=new Set([...names.children].map(c=>c.dataset.id));
   for(const [id,nm] of S.join){if(!have.has(id)){const s=document.createElement('span');s.dataset.id=id;s.textContent=nm;names.appendChild(s);}}});
 
 /* ================= navigation ================= */
