@@ -60,8 +60,8 @@ nav button{width:48px;padding:0;background:#fffc;backdrop-filter:blur(6px)}
 .bigqr{background:#fff;padding:22px;border-radius:28px;box-shadow:0 30px 60px -30px #000a}
 .bigqr .q img,.bigqr .q canvas{width:min(34vh,320px)!important;height:min(34vh,320px)!important;display:block}
 .bigqr p{margin:12px 0 0;text-align:center;font:600 15px "IBM Plex Mono",monospace;color:var(--ink);word-break:break-all;max-width:min(34vh,320px)}
-.names{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;min-height:60px}
-.names span{background:var(--teal);color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.names{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;margin-top:22px;min-height:60px}
+.names span{display:inline-flex;align-items:center;justify-content:center;line-height:1;background:var(--teal);color:#fff;border-radius:999px;padding:12px 18px;font-weight:600;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
 .count{font:800 clamp(64px,9vw,140px)/.9 Archivo;font-stretch:125%;color:var(--teal2)}
 /* word fall */
@@ -528,9 +528,9 @@ function render(){
   if(ls.get(doneKey(p))){thanks();return;}
   if(p==='p1'||p==='p4'||p==='p5'){
     const Q={p1:['How is Claude going for you? A few words.','Anonymous. Your name is not sent with this one.','A few words',60],
-             p4:['What should we set up or build next?','','Your idea',120],
+             p4:['What should we set up or build next?','Send as many ideas as you like, one at a time.','Your idea',120],
              p5:['What should never go into Claude?','Anonymous. Describe it, don\'t type the real thing. For example "the supplier portal password", not the password itself.','e.g. a client\'s bank details',50]}[p];
-    const anon=p!=='p4';const max=p==='p5'?3:1;
+    const anon=p!=='p4';const max=p==='p5'?3:p==='p4'?5:1;
     box.append(el('h2',null,Q[0]));if(Q[1])box.append(el('p','lede',Q[1]));
     const i=el('input');i.type='text';i.id='vin';i.maxLength=Q[3];i.placeholder=Q[2];const b=el('button','go',p==='p5'?'Feed it to the black hole':'Send');const note=el('p','lede','');
     b.onclick=async()=>{const val=i.value.trim();if(!val)return;b.disabled=true;await put(p,p==='p1'?{w:val}:{t:val},anon);
@@ -689,17 +689,17 @@ const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 let pos,yaw=0,pitch=-.04,keys={},glideJob=null,script=[],scriptT=0;
 let nightT=0,nightGoal=0,tubesOn=4,amb,hemi,sun,winMat,tubes=[],shelves=[],paper,pctx,ptex,orb,orbLight,cone,scanning=false,scanT=0,lasers=[],pulled=null,step=-1;
 const SH=[
- {name:'Architectural drawings',col:'#1b8a8f',side:-1,z:3.4,info:'A-101 to A-640. Reissued every few weeks.'},
- {name:'Structural and civil',col:'#8c7b6b',side:1,z:3.4,info:'Footings, slab, steel, stormwater.'},
- {name:'Reports',col:'#d9c7a7',side:-1,z:0,info:'Geotech, DA consent, BCA, energy.'},
- {name:'Contract, quotes and orders',col:'#4a4541',side:1,z:0,info:'Signed contract, variations, quotes, POs.'},
- {name:'Emails and RFIs',col:'#ece6dc',side:-1,z:-3.4,info:'RFI replies, consultant emails, attachments.'},
- {name:'Photos and site diaries',col:'#5cc3c7',side:1,z:-3.4,info:'Site photos, diaries, inspections.'}];
-const QS=[['What\'s the current revision of the ground floor plan?',0,'A-101 is at Rev D, issued yesterday.','A-101 Ground floor plan · title block, p 1'],
- ['What bearing capacity does the geotech report give?',2,'Straight to the page in the geotech report.','Geotechnical report · p 14'],
- ['What\'s the contract sum?',3,'From the signed contract. Open the page before you quote it.','Signed contract · p 3'],
- ['What did the engineer say about RFI 14?',4,'The engineer\'s reply, with the marked-up sketch.','RFI 014 reply · 12 Dec · attachment p 2'],
- ['When was the slab inspected?',5,'The site diary entry, and the photo that goes with it.','Site diary · 9 Dec']];
+ {name:'1. Public',col:'#1b8a8f',side:-1,z:3.4,info:'Drawings and specifications.'},
+ {name:'2. Site',col:'#8c7b6b',side:1,z:3.4,info:'Site drawings and specs, local authority, purchase orders, survey.'},
+ {name:'3. Office',col:'#4a4541',side:-1,z:0,info:'Tender, contract and claims.'},
+ {name:'4. QSEMP',col:'#d9c7a7',side:1,z:0,info:'Quality, safety and environment.'},
+ {name:'5. Client Folder',col:'#ece6dc',side:-1,z:-3.4,info:'What goes to and comes from the client.'},
+ {name:'6. Design Team',col:'#5cc3c7',side:1,z:-3.4,info:'Architect, engineers and other consultants.'}];
+const QS=[['What\'s the current revision of the ground floor plan?',1,'A-101 is at Rev D, issued yesterday.','2. Site · A-101 Ground floor plan · title block, p 1'],
+ ['What bearing capacity does the geotech report give?',5,'Straight to the page in the geotech report.','6. Design Team · Geotechnical report · p 14'],
+ ['What\'s the contract sum?',2,'From the signed contract. Open the page before you quote it.','3. Office · Signed contract · p 3'],
+ ['What did the engineer say about RFI 14?',5,'The engineer\'s reply, with the marked-up sketch.','6. Design Team · RFI 014 reply · attachment p 2'],
+ ['Which purchase orders are out for the steel?',1,'The POs, with the supplier and the date on each.','2. Site · Purchase Orders']];
 const lin=c=>new THREE.Color(c).convertSRGBToLinear();
 const M=(c,r=.85,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:lin(c),roughness:r},o));
 const ROWS_OLD=[['A-101','Ground floor plan','Rev C','p 1'],['A-201','Elevations','Rev B','p 1'],['S-001','Footing plan','Rev A','p 1'],['Geotech','Bearing capacity','','p 14'],['Contract','Contract sum','','p 3'],['RFI 014','Engineer reply','','p 2'],['Diary','Slab inspection','9 Dec','']];
@@ -770,9 +770,9 @@ function setStep(n){step=n;[...stepBox.children].forEach((b,i)=>{b.classList.tog
   if(n!==5)clearLasers();
   const T=$('otitle');
   if(n===0){T.textContent='Walk into the job folder';nightGoal=0;resetPaper();glide(V(0,1.6,7.6),0,-.04);
-    showCard('This is a job folder','Every shelf is a kind of document. Hundreds of files, and they change every week.');}
-  if(n===1){T.textContent='Walk the shelves';nightGoal=0;const L=1.15;
-    script=[[V(0,1.6,4.6),L,0],[V(0,1.6,4.6),-L,1],[V(0,1.6,1.2),L,2],[V(0,1.6,1.2),-L,3],[V(0,1.6,-2.2),L,4],[V(0,1.6,-2.2),-L,5],[V(0,1.7,-3.8),0,-1]];scriptT=0;}
+    showCard('This is a job folder','Every shelf is one of the six subfolders. Hundreds of files, and they change every week.');}
+  if(n===1){T.textContent='The shelves: one for each subfolder';nightGoal=0;const L=.75;
+    script=[[V(0,1.6,5.4),L,0],[V(0,1.6,5.0),-L,1],[V(0,1.6,2.0),L,2],[V(0,1.6,1.6),-L,3],[V(0,1.6,-1.4),L,4],[V(0,1.6,-1.8),-L,5],[V(0,1.7,-3.4),0,-1]];scriptT=0;}
   if(n===2){T.textContent='End of the day';nightGoal=1;tubesOn=4;[3,2,1,0].forEach((v,i)=>writeTimer.push(setTimeout(()=>{if(step===2)tubesOn=v;},600+i*550)));glide(V(0,2.1,7.4),0,-.06,2200);
     showCard('5:30 pm. Everyone goes home.','The lights go off. Nobody touches the folder until morning.');}
   if(n===3){T.textContent='Overnight, the index reads every shelf';nightGoal=1;tubesOn=0;glide(V(0,2.3,7.4),0,-.1,1200);scanning=true;scanT=0;orb.visible=cone.visible=true;
@@ -791,7 +791,7 @@ qBox.innerHTML=QS.map((q,i)=>`<button data-i="${i}">${esc(q[0])}</button>`).join
 qBox.onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=QS[+b.dataset.i];[...qBox.children].forEach(x=>x.classList.toggle('on',x===b));laser(q[1]);showCard(q[0],q[2],q[3]);};
 function frame(now){if(!run)return;raf=requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;clock+=dt;
   if(glideJob)glideJob(now);
-  if(script.length&&!glideJob){scriptT+=dt;if(scriptT>1.4||scriptT===dt){const [p,y,si]=script.shift();glide(p,y,-.06,1300);scriptT=0;
+  if(script.length&&!glideJob){scriptT+=dt;if(scriptT>2.2||scriptT===dt){const [p,y,si]=script.shift();glide(p,y,-.06,3400);scriptT=0;
       if(si>=0){const s=SH[si];showCard(s.name,s.info);} else showCard('Finding one answer by hand','Which shelf, which file, which page? Usually you ask someone, or go looking.');}}
   const sp=2.6*dt;const fw=V(-Math.sin(yaw),0,-Math.cos(yaw)),rt=V(Math.cos(yaw),0,-Math.sin(yaw));
   if(keys.w)pos.addScaledVector(fw,sp);if(keys.s)pos.addScaledVector(fw,-sp);if(keys.a)pos.addScaledVector(rt,-sp);if(keys.d)pos.addScaledVector(rt,sp);
