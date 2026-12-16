@@ -137,6 +137,9 @@
   .invest-detail{font-size:14.5px;color:var(--on-dark-soft);max-width:34ch}
   .divide{background:rgba(242,244,243,0.16);height:1px}
   @media(min-width:640px){.divide{height:auto}}
+  @media(min-width:640px){.invest-row.three{grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr) 1px minmax(0,1fr);gap:28px}}
+  .invest-row.three .invest-amount{font-size:clamp(30px,3.6vw,38px)}
+  .invest-row.three .invest-amount span{font-size:15px}
 
   .scope{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:8px}
   @media(min-width:680px){.scope{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}}
@@ -163,6 +166,14 @@
   .close p{font-size:17px;color:var(--on-dark-soft);max-width:62ch}
   .close p + p{margin-top:12px}
   .signoff{margin-top:36px;font-family:"Archivo",system-ui,sans-serif;font-weight:800;color:var(--on-dark)}
+  .faq{margin-top:40px;border-top:1px solid rgba(242,244,243,0.16)}
+  .faq summary{display:flex;align-items:center;min-height:52px;cursor:pointer;list-style:none;font-family:"Archivo",system-ui,sans-serif;font-weight:800;font-size:15px;text-transform:uppercase;color:var(--on-dark)}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";margin-left:auto;color:var(--accent);font-size:24px;font-weight:700}
+  .faq[open] summary::after{content:"\2013"}
+  .faq summary:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .faq h4{font-size:15.5px;font-weight:800;color:var(--on-dark);margin-top:18px}
+  .close .faq p{font-size:15px;margin-top:4px;max-width:64ch}
   footer{background:var(--jet);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
   footer p{max-width:880px;margin:0 auto;padding-top:24px;border-top:1px solid rgba(242,244,243,0.12);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:0.06em;color:var(--on-dark-faint)}
 </style></head><body>
@@ -190,7 +201,7 @@
       <div class="step-n">1</div>
       <div>
         <div class="step-head"><h3>Claude set-up</h3></div>
-        <p>Claude for your team, connected to Xero (read-only), Outlook and your OneDrive job folders. Security first: who sees which folders, with payroll and HR kept out. One team session and a one-page AI policy.</p>
+        <p>Claude for your team, connected to Xero (read-only), Outlook and your OneDrive job folders. Security first: who sees which folders, with payroll and HR kept out. Everything runs in your own Microsoft and Claude accounts. One team session and a one-page AI policy.</p>
         <p><strong>Why:</strong> your team asks Claude about a job and gets answers from your own records, not the internet.</p>
         <figure>
           <svg class="diagram" viewBox="0 0 760 420" role="img" aria-labelledby="hubT">
@@ -247,7 +258,7 @@
       <div>
         <div class="step-head"><h3>Index agent</h3><span class="tag">The foundation</span></div>
         <p>Every night it walks your job folders, reads what's new or changed, and rewrites a map of each job: every document, what it is, its revision, and where it lives. Claude reads that map first, then goes straight to the right file and page.</p>
-        <p><strong>Why it matters:</strong> it's the boring part, and the most important. Without it, Claude can't be trusted with OneDrive. Everything else in this job, including the sweep, stands on it.</p>
+        <p><strong>Why it matters:</strong> it's the boring part, and the most important. Without it, Claude can't be relied on to find the current file. Everything else in this job, including the sweep, stands on it.</p>
       </div>
     </div>
 
@@ -300,8 +311,8 @@
       <div>
         <div class="step-head"><h3>Project sweep</h3><span class="tag">Your first skill</span></div>
         <p>Built with you, from your own project rules. Every morning it goes through each live job, using the index, Outlook and Xero, checks it against your rules, and lists what needs attention and who should act.</p>
-        <p>You write the rules; we turn them into the skill. Good first candidates from our talk: hires still on site with no off-hire, purchase orders missing a second sign-off, spend running ahead of budget on a cost code, variations spent before they're approved, and jobs that have gone quiet.</p>
-        <p><strong>Why:</strong> two lifts left on site three extra weeks cost about $20,000. A rule that checks hires flags the next one on day three. The same pattern catches the other leaks, so nothing relies on you remembering to ask.</p>
+        <p>You write the rules; we turn them into the skill. Good first candidates from our talk: hires still on site with no off-hire, purchase orders missing a second sign-off, spend running ahead of budget on a cost code, variations spent before they're approved, and jobs that have gone quiet. The hire check comes first.</p>
+        <p><strong>Why:</strong> you told us two lifts left on site three extra weeks cost about $20,000. A rule that checks hires flags the next one on day three. The same pattern catches the other leaks, so nothing relies on you remembering to ask.</p>
         <figure>
           <svg class="diagram" viewBox="0 0 760 360" role="img" aria-labelledby="swT">
             <title id="swT">Your rules and three sources, the index, Outlook and Xero, feed a daily sweep of every live job, which produces a short list of flags for the project manager and Jarrod.</title>
@@ -370,17 +381,23 @@
       <p><strong>Based on your job files being in the cloud.</strong> This price assumes your job folders are in OneDrive or SharePoint, where Claude and the index can reach them. If they're on a local server or a single computer, they'd need to move to the cloud first, or the index would run differently. We'll confirm before you sign, and quote any change separately.</p>
     </div>
     <div class="invest">
-      <div class="invest-row">
+      <div class="invest-row three">
         <div>
           <div class="invest-label">On signing</div>
-          <div class="invest-amount">$4,500 <span>+ GST</span></div>
+          <div class="invest-amount">$2,700 <span>+ GST</span></div>
           <p class="invest-detail">Deposit to book the work in.</p>
         </div>
         <div class="divide"></div>
         <div>
+          <div class="invest-label">Connected and indexed</div>
+          <div class="invest-amount">$2,700 <span>+ GST</span></div>
+          <p class="invest-detail">When you've signed off checks 1 and 2.</p>
+        </div>
+        <div class="divide"></div>
+        <div>
           <div class="invest-label">On sign-off</div>
-          <div class="invest-amount">$4,500 <span>+ GST</span></div>
-          <p class="invest-detail">When you've signed off all four checks.</p>
+          <div class="invest-amount">$3,600 <span>+ GST</span></div>
+          <p class="invest-detail">When you've signed off checks 3 and 4.</p>
         </div>
       </div>
     </div>
@@ -403,7 +420,7 @@
           <li>Booking, chasing or paying suppliers (the sweep only alerts)</li>
           <li>Messenger or WhatsApp</li>
           <li>Moving files off a local server, or tidying existing files</li>
-          <li>Claude licences (about $35 per person a month, billed to you directly)</li>
+          <li>Claude licences (about A$35 per person a month, billed to you directly)</li>
           <li>AI usage for the index and sweep (billed separately, see below)</li>
         </ul>
       </div>
@@ -411,11 +428,12 @@
     <div class="callout">
       <p><strong>Running costs after sign-off.</strong> The index and the sweep run every day, so a few small ongoing costs apply.</p>
       <p><strong>AI usage,</strong> billed separately at cost each month. As a guide, about $5 to $40 to index each new job when it's added (depending on its size), then about $1 a month per live job to keep it up to date.</p>
-      <p><strong>Claude licences,</strong> about $35 a month for each person who has access, billed to you directly. How many people get access is entirely up to you.</p>
+      <p><strong>Claude licences,</strong> Claude Team at US$20 to $25 (about A$35) a month for each person who has access, billed to you directly. How many people get access is entirely up to you.</p>
       <p><strong>Maintenance,</strong> $160 to $320 + GST a month: checking the daily runs, fixing anything that breaks when Microsoft, Xero or your folders change, and setting up new jobs.</p>
+      <p><strong>Year one, all in,</strong> roughly $14,000 to $19,000 + GST, with 6 to 10 people on Claude and about 20 live jobs. Catching one hire like the $20,000 lifts covers it.</p>
     </div>
     <div class="callout">
-      <p><strong>You own it.</strong> The Claude account, your data and the skills built from your know-how sit in your name. Workshop AI's own methods and tools, including the index agent, stay with Workshop AI.</p>
+      <p><strong>You own it.</strong> The Claude account, your data, your rules and the skills built from them sit in your name. The index agent is Workshop AI's tool, but you get a permanent licence to run it in your own account, and it keeps running if we part ways. The maps it writes are plain files in your job folders.</p>
     </div>
   </div>
 </section>
@@ -427,10 +445,23 @@
       <li><span><strong>Where your job files live:</strong> OneDrive, SharePoint or a local server.</span></li>
       <li><span><strong>Your first project rules:</strong> the checks you do in your head today, and who should hear about each one. Sketch them over the break and we'll shape them in January.</span></li>
       <li><span><strong>Who gets Claude,</strong> and which folders each person sees.</span></li>
-      <li><span><strong>Admin access</strong> to Xero and Microsoft 365 for the set-up.</span></li>
+      <li><span><strong>Admin access</strong> to Xero and Microsoft 365 for the set-up, removed at sign-off.</span></li>
     </ol>
-    <p>Kick-off in January. Once this is working, we can talk about what's next, including engineering and admin rules, procurement, and the agents you want to build.</p>
+    <p>Kick-off in January, on site in Wendouree. About six weeks to sign-off, with around six hours of your time plus the team session. Once this is working, we can talk about what's next, including engineering and admin rules, procurement, and the agents you want to build.</p>
     <p class="signoff">Justin Watts, Workshop AI</p>
+    <details class="faq">
+      <summary>Questions you might ask</summary>
+      <h4>What if I stop paying Workshop AI?</h4>
+      <p>It keeps running in your account under your licence. Fixes after a Microsoft or Xero change would then be yours to arrange.</p>
+      <h4>Who can see our files and data?</h4>
+      <p>Each person sees only the folders you choose, payroll and HR stay out, and Xero is read-only. Anthropic doesn't train its models on data from Claude's business plans.</p>
+      <h4>Why Claude, not ChatGPT or Copilot?</h4>
+      <p>It's what we build and support, and it reaches Xero, Outlook and OneDrive under one set of permissions. The index maps are plain files, so they aren't locked to Claude.</p>
+      <h4>What if a rule needs data we don't capture?</h4>
+      <p>We'll tell you and suggest the smallest fix, such as logging phone hires by email.</p>
+      <h4>How does this fit with Vector 360?</h4>
+      <p>It works on your email, spreadsheets and Xero today, whatever software comes next. And the rules you write become plain-English user stories you can hand to any developer.</p>
+    </details>
   </div>
 </section>
 
