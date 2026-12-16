@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive, nosnippet"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JE Mech Claude proposal</title>
+<meta name="claude:search" content="A proposal from Workshop AI to JE Mech Technologies for setting up Claude across the business: Claude connected to Xero, Outlook and OneDrive, a daily index agent over the job folders, and a project sweep skill built from the owner's own rules. It has a hub diagram, a walkable 3D job folder that shows the index being rebuilt overnight and answering project questions, a sweep flow diagram, sign-off checks, a fixed price and ongoing costs. Charcoal, off-white and taupe bands with heavy uppercase headings. Also called a quote, scope of work or engagement proposal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:light;
+    --paper:#F2F4F3;--paper-2:#E7E9E8;
+    --ink:#22333B;--ink-soft:#5A6670;--ink-faint:#8C969D;
+    --accent:#A9927D;--accent-deep:#8A7460;--accent-soft:#D8C9BA;
+    --jet:#22333B;--line:rgba(34,51,59,0.12);--line-soft:#DDE0DF;
+    --on-dark:#F2F4F3;--on-dark-soft:rgba(242,244,243,0.74);--on-dark-faint:rgba(242,244,243,0.5);
+    --highlight:#E7E2DB;--flag:#C2553A;
+    box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{scroll-padding-top:env(safe-area-inset-top,0px)}
+  body{background:var(--paper);color:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  h1,h2,h3,h4{font-family:"Archivo",system-ui,sans-serif;line-height:1.05;letter-spacing:-0.01em}
+  .band{padding-block:clamp(44px,6vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line)}
+  .in{max-width:880px;margin:0 auto}
+  .dark{background:var(--jet);color:var(--on-dark);border-bottom:none}
+
+  .cover{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(56px,9vw,96px))}
+  .eyebrow{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent)}
+  .cover h1{font-size:clamp(36px,6.4vw,62px);font-weight:900;text-transform:uppercase;margin:22px 0 24px;max-width:15ch}
+  .cover h1 em{font-style:normal;color:var(--accent)}
+  .lede{font-size:clamp(18px,2.1vw,20px);color:var(--on-dark-soft);max-width:60ch}
+  .meta{margin-top:36px;display:flex;gap:20px 48px;flex-wrap:wrap;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:var(--on-dark-faint)}
+  .meta div{display:flex;flex-direction:column;gap:5px}
+  .meta strong{font-family:"Archivo",system-ui,sans-serif;color:var(--on-dark);font-weight:700;font-size:14px;letter-spacing:0}
+
+  h2{font-size:clamp(26px,3.4vw,36px);font-weight:900;text-transform:uppercase;margin-bottom:16px;max-width:26ch}
+  h2 .num{display:flex;align-items:center;gap:8px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;font-weight:500;color:var(--accent-deep);letter-spacing:0.1em;margin-bottom:12px}
+  h2 .num::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+  .dark h2 .num{color:var(--accent)}
+  .intro{font-size:18px;color:var(--ink-soft);max-width:64ch}
+  .intro + .intro{margin-top:12px}
+  .dark .intro{color:var(--on-dark-soft)}
+  .intro strong{color:var(--ink)}
+  .dark .intro strong{color:var(--on-dark)}
+
+  /* Part blocks */
+  .part{display:grid;grid-template-columns:46px minmax(0,1fr);gap:20px;padding:30px 0 8px;border-top:1px solid var(--line);margin-top:26px}
+  @media(min-width:720px){.part{grid-template-columns:60px minmax(0,1fr);gap:28px}}
+  .step-n{font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-size:19px;color:var(--jet);width:46px;height:46px;border:2px solid var(--jet);border-radius:50%;display:flex;align-items:center;justify-content:center}
+  @media(min-width:720px){.step-n{width:60px;height:60px;font-size:24px}}
+  .dark .step-n{color:var(--on-dark);border-color:var(--on-dark)}
+  .key .step-n{border-color:var(--accent);color:var(--accent-deep);background:rgba(169,146,125,0.12)}
+  .step-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:6px}
+  .part h3{font-size:clamp(19px,2.3vw,22px);font-weight:800;text-transform:uppercase}
+  .tag{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10.5px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:4px 9px;color:var(--accent-deep);border:1px solid var(--accent);border-radius:4px;background:rgba(169,146,125,0.12)}
+  .part p{font-size:15.5px;color:var(--ink-soft);max-width:64ch}
+  .part p + p{margin-top:8px}
+  .part p strong{color:var(--ink)}
+  .dark .part{border-color:rgba(242,244,243,0.16)}
+  .dark .part p{color:var(--on-dark-soft)}
+  .dark .part p strong{color:var(--on-dark)}
+
+  figure{margin:26px 0 6px}
+  figcaption{font-size:13.5px;color:var(--ink-faint);margin-top:10px;max-width:70ch}
+  .dark figcaption{color:var(--on-dark-faint)}
+  .diagram{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line-soft);border-radius:10px}
+  .diagram text{font-family:"Instrument Sans",system-ui,sans-serif}
+  .diagram .h{font-family:"Archivo",system-ui,sans-serif;font-weight:800}
+
+  /* Why the index matters */
+  .why{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:22px}
+  @media(min-width:680px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .why > div{border-radius:10px;padding:18px 20px}
+  .why .without{background:rgba(242,244,243,0.05);border:1px solid rgba(242,244,243,0.16)}
+  .why .with{background:rgba(169,146,125,0.16);border:1px solid var(--accent)}
+  .why h4{font-size:15px;font-weight:800;text-transform:uppercase;margin-bottom:8px;color:var(--on-dark)}
+  .why ul{list-style:none}
+  .why li{font-size:15px;color:var(--on-dark-soft);padding:6px 0 6px 20px;position:relative;line-height:1.5}
+  .why .without li::before{content:"\2715";position:absolute;left:0;color:var(--flag);font-size:12px;top:8px}
+  .why .with li::before{content:"\2713";position:absolute;left:0;color:var(--accent)}
+
+  /* 3D folder walk */
+  .walk{margin-top:26px;border-radius:12px;overflow:hidden;background:#0f0e0d;border:1px solid rgba(242,244,243,0.12)}
+  .stage{position:relative;height:clamp(320px,56vw,520px)}
+  #office{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+  #office:active{cursor:grabbing}
+  #otags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .tag3{position:absolute;transform:translate(-50%,-100%);font:600 12px "Instrument Sans",sans-serif;color:#F2F4F3;background:rgba(34,51,59,0.82);padding:3px 8px;border-radius:6px;white-space:nowrap}
+  .tag3.hot{background:var(--accent);color:#1d1a17}
+  .stage .hud{position:absolute;left:0;right:0;top:0;padding:16px 18px 40px;background:linear-gradient(rgba(15,14,13,0.85),rgba(15,14,13,0));pointer-events:none}
+  .stage .hud h3{font-size:clamp(18px,2.6vw,24px);font-weight:800;color:#F2F4F3;text-transform:uppercase}
+  .stage .hint{position:absolute;right:14px;bottom:10px;font-size:12px;color:rgba(242,244,243,0.6);pointer-events:none}
+  .ctrl{padding:16px 18px 20px;background:#1a1816}
+  .ostep{display:flex;flex-wrap:wrap;gap:8px}
+  .ostep button,.oqs button{font:600 14px "Instrument Sans",sans-serif;min-height:44px;border-radius:8px;cursor:pointer}
+  .ostep button{background:transparent;color:#F2F4F3;border:1px solid rgba(242,244,243,0.25);padding:8px 13px}
+  .ostep button b{color:var(--accent);margin-right:6px}
+  .ostep button.on{background:var(--accent);border-color:var(--accent);color:#1d1a17}
+  .ostep button.on b{color:#1d1a17}
+  .ostep button.done{border-color:var(--accent)}
+  .ostep button:focus-visible,.oqs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  #officecard{margin-top:14px;background:var(--paper);color:var(--ink);border-radius:10px;padding:16px 18px;min-height:96px}
+  #officecard h4{font-size:17px;font-weight:800;margin-bottom:6px}
+  #officecard div{font-size:15.5px;color:var(--ink-soft);line-height:1.55}
+  #officecard pre{margin-top:10px;font:13px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;background:var(--paper-2);padding:10px 12px;border-radius:8px;color:var(--ink)}
+  .cue{font:700 15px "Instrument Sans",sans-serif;color:#F2F4F3;margin-bottom:10px}
+  .cue::before{content:"\25B6";color:var(--accent);margin-right:8px;font-size:12px}
+  .onext{margin-top:12px;font:700 15px "Instrument Sans",sans-serif;min-height:46px;padding:10px 18px;border-radius:8px;border:none;background:var(--accent);color:#1d1a17;cursor:pointer;animation:pulse 1.8s ease-in-out infinite}
+  .onext:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(169,146,125,.7)}50%{box-shadow:0 0 0 8px rgba(169,146,125,0)}}
+  @media(prefers-reduced-motion:reduce){.onext{animation:none}}
+  .stage .tap{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font:700 13px "Instrument Sans",sans-serif;color:#1d1a17;background:var(--accent);padding:6px 12px;border-radius:20px;pointer-events:none;white-space:nowrap}
+  .ostep button{font-size:15px}
+  @media(max-width:600px){.stage .hint{display:none}}
+  .oqs{display:none;flex-direction:column;gap:8px;margin-top:14px}
+  .oqs.on{display:flex}
+  .oqs p{font-size:13px;color:rgba(242,244,243,0.6)}
+  .oqs button{text-align:left;background:#F2F4F3;color:var(--ink);border:1px solid transparent;padding:10px 14px}
+  .oqs button.on{background:var(--flag);color:#fff}
+
+  /* Gate cards (dark) */
+  .gate{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:28px}
+  @media(min-width:680px){.gate{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+  .q{background:rgba(242,244,243,0.05);border:1px solid rgba(242,244,243,0.16);border-radius:8px;padding:20px 22px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:start}
+  .qn{font-family:"Archivo",system-ui,sans-serif;font-size:24px;font-weight:900;color:var(--accent);line-height:1}
+  .q h4{font-size:16px;font-weight:800;margin-bottom:4px;color:var(--on-dark)}
+  .q p{font-size:14.5px;color:var(--on-dark-soft)}
+  .note{margin-top:18px;font-size:15px;color:var(--on-dark-soft);font-style:italic;max-width:64ch}
+
+  /* Price */
+  .invest{background:var(--ink);color:var(--paper);padding:clamp(26px,4vw,40px) clamp(22px,4vw,44px);border-radius:4px;margin:28px 0}
+  .invest-row{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+  @media(min-width:640px){.invest-row{grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:40px}}
+  .invest-label{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:12px}
+  .invest-amount{font-family:"Archivo",system-ui,sans-serif;font-size:clamp(34px,5vw,44px);font-weight:900;line-height:1;margin-bottom:10px}
+  .invest-amount span{font-size:17px;font-weight:700;color:var(--accent-soft)}
+  .invest-detail{font-size:14.5px;color:var(--on-dark-soft);max-width:34ch}
+  .divide{background:rgba(242,244,243,0.16);height:1px}
+  @media(min-width:640px){.divide{height:auto}}
+
+  .scope{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:8px}
+  @media(min-width:680px){.scope{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}}
+  .scope h4{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px;font-weight:500}
+  .scope .yes h4{color:var(--accent-deep)}
+  .scope .no h4{color:var(--ink-faint)}
+  .scope ul{list-style:none}
+  .scope li{padding:9px 0 9px 22px;font-size:15px;color:var(--ink-soft);border-top:1px solid var(--line-soft);position:relative;line-height:1.5}
+  .scope li:last-child{border-bottom:1px solid var(--line-soft)}
+  .scope .yes li::before{content:"+";position:absolute;left:0;color:var(--accent-deep);font-weight:700}
+  .scope .no li::before{content:"\2013";position:absolute;left:0;color:var(--ink-faint)}
+
+  .callout{background:var(--highlight);padding:20px 24px;border-radius:8px;margin-top:20px;border-left:4px solid var(--accent)}
+  .callout p{font-size:15px;color:var(--ink-soft);line-height:1.55}
+  .callout p + p{margin-top:8px}
+  .callout strong{color:var(--ink)}
+  .callout.cloud{margin-top:0;margin-bottom:8px}
+
+  .needs{list-style:none;margin:24px 0 28px;counter-reset:n}
+  .needs li{counter-increment:n;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid rgba(242,244,243,0.16);font-size:16px;color:var(--on-dark-soft)}
+  .needs li:last-child{border-bottom:1px solid rgba(242,244,243,0.16)}
+  .needs li::before{content:counter(n);font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-size:20px;color:var(--accent);line-height:1.3}
+  .needs strong{color:var(--on-dark)}
+  .close p{font-size:17px;color:var(--on-dark-soft);max-width:62ch}
+  .close p + p{margin-top:12px}
+  .signoff{margin-top:36px;font-family:"Archivo",system-ui,sans-serif;font-weight:800;color:var(--on-dark)}
+  footer{background:var(--jet);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+  footer p{max-width:880px;margin:0 auto;padding-top:24px;border-top:1px solid rgba(242,244,243,0.12);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:0.06em;color:var(--on-dark-faint)}
+</style></head><body>
+
+<header class="band dark cover">
+  <div class="in">
+    <div class="eyebrow">Workshop AI &middot; For Jarrod Edwards &middot; JE Mech Technologies</div>
+    <h1>Claude set-up for <em>JE Mech.</em></h1>
+    <p class="lede">An AI-enabled business that runs on clear, repeatable processes, not on you remembering to ask. Every job mapped so the team can see where it's up to, your checks written down and run every morning, and quality held without you walking out to chase it. This first job puts the foundations in: Claude across Xero, Outlook and your job files, and your first set of project rules at work.</p>
+    <div class="meta">
+      <div><span>Prepared by</span><strong>Justin Watts</strong></div>
+      <div><span>Date</span><strong>December 2026</strong></div>
+      <div><span>Fixed price</span><strong>$9,000 + GST</strong></div>
+    </div>
+  </div>
+</header>
+
+<!-- PART 1 -->
+<section class="band">
+  <div class="in">
+    <h2><span class="num">01 &middot; What you get</span>Three parts, one job.</h2>
+    <p class="intro">Each part needs the one before it, so they're built and priced together. Claude is the hub. The index makes your files trustworthy. The sweep puts your rules to work every day.</p>
+
+    <div class="part">
+      <div class="step-n">1</div>
+      <div>
+        <div class="step-head"><h3>Claude set-up</h3></div>
+        <p>Claude for your team, connected to Xero (read-only), Outlook and your OneDrive job folders. Security first: who sees which folders, with payroll and HR kept out. One team session and a one-page AI policy.</p>
+        <p><strong>Why:</strong> your team asks Claude about a job and gets answers from your own records, not the internet.</p>
+        <figure>
+          <svg class="diagram" viewBox="0 0 760 420" role="img" aria-labelledby="hubT">
+            <title id="hubT">Claude in the middle, connected to Xero read-only, Outlook and the OneDrive job folders, with your team using it under set permissions and an AI policy, and everything owned by JE Mech.</title>
+            <defs><marker id="ar" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L11 6L1 11z" fill="#8A7460"/></marker></defs>
+            <g stroke="#8A7460" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ar)">
+              <path d="M125 112 V137 Q125 149 137 149 H318 Q330 149 330 161 V185"/>
+              <path d="M380 112 V185"/>
+              <path d="M635 112 V137 Q635 149 623 149 H442 Q430 149 430 161 V185"/>
+              <path d="M380 286 V323"/>
+            </g>
+            <rect x="30" y="30" width="190" height="82" rx="12" fill="#E7F3F8" stroke="#13B5EA" stroke-width="2"/>
+            <text x="125" y="66" text-anchor="middle" class="h" font-size="22" fill="#22333B">Xero</text>
+            <text x="125" y="90" text-anchor="middle" font-size="14" fill="#5A6670">Read-only · costs, invoices</text>
+            <rect x="285" y="30" width="190" height="82" rx="12" fill="#E8EEF7" stroke="#2E62B8" stroke-width="2"/>
+            <text x="380" y="66" text-anchor="middle" class="h" font-size="22" fill="#22333B">@ Outlook</text>
+            <text x="380" y="90" text-anchor="middle" font-size="14" fill="#5A6670">Email, orders, POs</text>
+            <rect x="540" y="30" width="190" height="82" rx="12" fill="#EEF1F6" stroke="#5A6670" stroke-width="2"/>
+            <text x="635" y="66" text-anchor="middle" class="h" font-size="22" fill="#22333B">OneDrive</text>
+            <text x="635" y="90" text-anchor="middle" font-size="14" fill="#5A6670">Job folders</text>
+            <rect x="280" y="186" width="200" height="100" rx="16" fill="#22333B"/>
+            <text x="380" y="234" text-anchor="middle" class="h" font-size="28" fill="#F2F4F3">Claude</text>
+            <text x="380" y="260" text-anchor="middle" font-size="14" fill="#D8C9BA">One place to ask</text>
+            <rect x="255" y="324" width="250" height="70" rx="12" fill="#F3EEE8" stroke="#A9927D" stroke-width="2"/>
+            <text x="380" y="353" text-anchor="middle" class="h" font-size="19" fill="#22333B">Your team</text>
+            <text x="380" y="376" text-anchor="middle" font-size="14" fill="#5A6670">One session · one-page AI policy</text>
+            <rect id="secbox" x="30" y="196" width="210" height="80" rx="12" fill="#fff" stroke="#22333B" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <rect id="ownbox" x="520" y="196" width="210" height="80" rx="12" fill="#fff" stroke="#22333B" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <g id="owng">
+              <g transform="translate(0 6)" fill="none" stroke="#A9927D" stroke-width="3"><circle cx="8" cy="8" r="6"/><path d="M13 12 L24 23 M20 19 L23 16 M17 16 L20 13"/></g>
+              <text x="36" y="13" font-size="14" class="h" fill="#22333B">Yours to own</text>
+              <text x="36" y="31" font-size="13" fill="#5A6670">Your account, your data</text>
+              <text x="36" y="47" font-size="13" fill="#5A6670">Your skills, your IP</text>
+            </g>
+            <g id="secg">
+              <path d="M0 5 L12 0 L24 5 V15 C24 24 18 29 12 32 C6 29 0 24 0 15 Z" transform="translate(0 4)" fill="#A9927D"/>
+              <text x="36" y="13" font-size="14" class="h" fill="#22333B">Security first</text>
+              <text x="36" y="31" font-size="13" fill="#5A6670">Folder permissions</text>
+              <text x="36" y="47" font-size="13" fill="#5A6670">Payroll and HR out</text>
+            </g>
+          </svg>
+          <figcaption>Claude becomes one place to ask about any job, drawing on Xero, Outlook and your job folders. Permissions are set before anyone starts, so each person sees only what they should.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PART 2 -->
+<section class="band dark">
+  <div class="in">
+    <div class="part" style="border-top:none;margin-top:0;padding-top:0">
+      <div class="step-n">2</div>
+      <div>
+        <div class="step-head"><h3>Index agent</h3><span class="tag">The foundation</span></div>
+        <p>Every night it walks your job folders, reads what's new or changed, and rewrites a map of each job: every document, what it is, its revision, and where it lives. Claude reads that map first, then goes straight to the right file and page.</p>
+        <p><strong>Why it matters:</strong> it's the boring part, and the most important. Without it, Claude can't be trusted with OneDrive. Everything else in this job, including the sweep, stands on it.</p>
+      </div>
+    </div>
+
+    <div class="why">
+      <div class="without">
+        <h4>Claude without the index</h4>
+        <ul>
+          <li>Searches hundreds of files every time, and runs out of room before it's read them all.</li>
+          <li>Picks up last month's drawing or an old budget sheet, and doesn't know it's old.</li>
+          <li>Fills the gaps with a confident guess.</li>
+          <li>You can't tell a good answer from a bad one, so you stop trusting all of them.</li>
+        </ul>
+      </div>
+      <div class="with">
+        <h4>Claude with the index</h4>
+        <ul>
+          <li>Knows every file on every job, refreshed overnight.</li>
+          <li>Goes to the current revision, and says which file and page it used.</li>
+          <li>Says "I can't find that" when something isn't there.</li>
+          <li>Answers you can check in one click, so the team can rely on them.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="walk" id="walk">
+      <div class="stage">
+        <canvas id="office" aria-label="A 3D walk through a job folder: shelves of documents along an aisle, and the index on a table at the end"></canvas>
+        <div id="otags"></div>
+        <div class="hud"><h3 id="otitle">Walk into the job folder</h3></div>
+        <p class="hint">Drag to look around</p>
+        <p class="tap">Use the five steps below &darr;</p>
+      </div>
+      <div class="ctrl">
+        <p class="cue">Click through the five steps, in order, to see how the index works.</p>
+        <div class="ostep" id="ostep"></div>
+        <div id="officecard"><h4>This is a job folder</h4><div>Every shelf is one of the subfolders in your job template. Hundreds of files, and they change every week.</div></div>
+        <button type="button" class="onext" id="onext">Next: End of day &rarr;</button>
+        <div class="oqs" id="oqs"></div>
+      </div>
+    </div>
+    <figcaption>Click through the five steps, then ask the questions. The folder names and answers are an example job; we'll map your real folder structure in week one.</figcaption>
+  </div>
+</section>
+
+<!-- PART 3 -->
+<section class="band">
+  <div class="in">
+    <div class="part key" style="border-top:none;margin-top:0;padding-top:0">
+      <div class="step-n">3</div>
+      <div>
+        <div class="step-head"><h3>Project sweep</h3><span class="tag">Your first skill</span></div>
+        <p>Built with you, from your own project rules. Every morning it goes through each live job, using the index, Outlook and Xero, checks it against your rules, and lists what needs attention and who should act.</p>
+        <p>You write the rules; we turn them into the skill. Good first candidates from our talk: hires still on site with no off-hire, purchase orders missing a second sign-off, spend running ahead of budget on a cost code, variations spent before they're approved, and jobs that have gone quiet.</p>
+        <p><strong>Why:</strong> two lifts left on site three extra weeks cost about $20,000. A rule that checks hires flags the next one on day three. The same pattern catches the other leaks, so nothing relies on you remembering to ask.</p>
+        <figure>
+          <svg class="diagram" viewBox="0 0 760 360" role="img" aria-labelledby="swT">
+            <title id="swT">Your rules and three sources, the index, Outlook and Xero, feed a daily sweep of every live job, which produces a short list of flags for the project manager and Jarrod.</title>
+            <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8A7460"/></marker></defs>
+            <!-- inputs -->
+            <rect x="24" y="24" width="190" height="64" rx="10" fill="#F3EEE8" stroke="#A9927D" stroke-width="2"/>
+            <text x="119" y="52" text-anchor="middle" class="h" font-size="17" fill="#22333B">Your project rules</text>
+            <text x="119" y="73" text-anchor="middle" font-size="13" fill="#5A6670">Written with you</text>
+            <rect x="24" y="108" width="190" height="56" rx="10" fill="#fff" stroke="#A9927D" stroke-width="2"/>
+            <text x="119" y="142" text-anchor="middle" class="h" font-size="16" fill="#22333B">Index · job files</text>
+            <rect x="24" y="182" width="190" height="56" rx="10" fill="#E8EEF7" stroke="#2E62B8" stroke-width="2"/>
+            <text x="119" y="216" text-anchor="middle" class="h" font-size="16" fill="#22333B">Outlook · orders, POs</text>
+            <rect x="24" y="256" width="190" height="56" rx="10" fill="#E7F3F8" stroke="#13B5EA" stroke-width="2"/>
+            <text x="119" y="290" text-anchor="middle" class="h" font-size="16" fill="#22333B">Xero · costs, invoices</text>
+            <g stroke="#8A7460" stroke-width="2" fill="none">
+              <path d="M214 56 L282 150" marker-end="url(#ar2)"/><path d="M214 136 L282 162" marker-end="url(#ar2)"/>
+              <path d="M214 210 L282 186" marker-end="url(#ar2)"/><path d="M214 284 L282 198" marker-end="url(#ar2)"/>
+              <path d="M450 174 L486 174" marker-end="url(#ar2)"/>
+            </g>
+            <!-- sweep -->
+            <rect x="288" y="118" width="160" height="112" rx="14" fill="#22333B"/>
+            <text x="368" y="160" text-anchor="middle" class="h" font-size="20" fill="#F2F4F3">Daily sweep</text>
+            <text x="368" y="184" text-anchor="middle" font-size="13" fill="#D8C9BA">Every live job</text>
+            <text x="368" y="204" text-anchor="middle" font-size="13" fill="#D8C9BA">7:00 am</text>
+            <!-- output -->
+            <rect x="492" y="24" width="248" height="312" rx="12" fill="#fff" stroke="#22333B" stroke-width="2"/>
+            <text x="510" y="54" class="h" font-size="15" fill="#22333B">This morning · 3 flags</text>
+            <line x1="510" y1="66" x2="722" y2="66" stroke="#DDE0DF"/>
+            <g font-size="13">
+              <circle cx="516" cy="88" r="5" fill="#C2553A"/><text x="528" y="92" fill="#22333B" font-weight="700">Job 2417 · scissor lift</text>
+              <text x="528" y="110" fill="#5A6670">Day 5, no off-hire email</text>
+              <text x="528" y="128" fill="#8A7460">→ Site lead</text>
+              <circle cx="516" cy="158" r="5" fill="#C2553A"/><text x="528" y="162" fill="#22333B" font-weight="700">Job 2409 · variation</text>
+              <text x="528" y="180" fill="#5A6670">$18k spent, not approved</text>
+              <text x="528" y="198" fill="#8A7460">→ Project manager</text>
+              <circle cx="516" cy="228" r="5" fill="#A9927D"/><text x="528" y="232" fill="#22333B" font-weight="700">Job 2421 · labour</text>
+              <text x="528" y="250" fill="#5A6670">82% of hours, 60% through</text>
+              <text x="528" y="268" fill="#8A7460">→ Jarrod</text>
+            </g>
+            <text x="510" y="318" font-size="12" fill="#8C969D">Example only · it flags, it doesn't act</text>
+          </svg>
+          <figcaption>The sweep only alerts at first. Once you trust it, it can draft the follow-up email, and later act with your approval. That's a later step, not part of this job.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="in">
+    <h2><span class="num">02 &middot; Done means</span>Four checks. You sign off each.</h2>
+    <div class="gate">
+      <div class="q"><div class="qn">1</div><div><h4>Connected</h4><p>Claude reads Xero, Outlook and OneDrive, and answers a question about a live job from your records.</p></div></div>
+      <div class="q"><div class="qn">2</div><div><h4>Indexed</h4><p>The index refreshes nightly. Ask for a job's current budget sheet or drawing and Claude finds the latest version, with the file and page.</p></div></div>
+      <div class="q"><div class="qn">3</div><div><h4>Sweep tested</h4><p>Run over recent jobs, it flags what your rules say it should, checked against what you know happened. Then it runs every morning.</p></div></div>
+      <div class="q"><div class="qn">4</div><div><h4>Team ready</h4><p>Access and security set, AI policy agreed, team session delivered.</p></div></div>
+    </div>
+    <p class="note">When all four pass, the job's done. Anything new after that is quoted separately.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2><span class="num">03 &middot; Price and scope</span>$9,000 + GST, fixed.</h2>
+    <div class="callout cloud">
+      <p><strong>Based on your job files being in the cloud.</strong> This price assumes your job folders are in OneDrive or SharePoint, where Claude and the index can reach them. If they're on a local server or a single computer, they'd need to move to the cloud first, or the index would run differently. We'll confirm before you sign, and quote any change separately.</p>
+    </div>
+    <div class="invest">
+      <div class="invest-row">
+        <div>
+          <div class="invest-label">On signing</div>
+          <div class="invest-amount">$4,500 <span>+ GST</span></div>
+          <p class="invest-detail">Deposit to book the work in.</p>
+        </div>
+        <div class="divide"></div>
+        <div>
+          <div class="invest-label">On sign-off</div>
+          <div class="invest-amount">$4,500 <span>+ GST</span></div>
+          <p class="invest-detail">When you've signed off all four checks.</p>
+        </div>
+      </div>
+    </div>
+    <div class="scope">
+      <div class="yes">
+        <h4>Included</h4>
+        <ul>
+          <li>Claude set-up and connections</li>
+          <li>Security set-up and one-page AI policy</li>
+          <li>One team session</li>
+          <li>Index agent over your job folders</li>
+          <li>Project sweep, with up to five first rules written with you</li>
+          <li>Testing on your recent jobs</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h4>Not included</h4>
+        <ul>
+          <li>Vector 360</li>
+          <li>Booking, chasing or paying suppliers (the sweep only alerts)</li>
+          <li>Messenger or WhatsApp</li>
+          <li>Moving files off a local server, or tidying existing files</li>
+          <li>Claude licences (about $35 per person a month, billed to you directly)</li>
+          <li>AI usage for the index and sweep (billed separately, see below)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">
+      <p><strong>Running costs after sign-off.</strong> The index and the sweep run every day, so a few small ongoing costs apply.</p>
+      <p><strong>AI usage,</strong> billed separately at cost each month. As a guide, about $5 to $40 to index each new job when it's added (depending on its size), then about $1 a month per live job to keep it up to date.</p>
+      <p><strong>Claude licences,</strong> about $35 a month for each person who has access, billed to you directly. How many people get access is entirely up to you.</p>
+      <p><strong>Maintenance,</strong> $160 to $320 + GST a month: checking the daily runs, fixing anything that breaks when Microsoft, Xero or your folders change, and setting up new jobs.</p>
+    </div>
+    <div class="callout">
+      <p><strong>You own it.</strong> The Claude account, your data and the skills built from your know-how sit in your name. Workshop AI's own methods and tools, including the index agent, stay with Workshop AI.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band dark close">
+  <div class="in">
+    <h2><span class="num">04 &middot; Before we start</span>Four things to confirm.</h2>
+    <ol class="needs">
+      <li><span><strong>Where your job files live:</strong> OneDrive, SharePoint or a local server.</span></li>
+      <li><span><strong>Your first project rules:</strong> the checks you do in your head today, and who should hear about each one. Sketch them over the break and we'll shape them in January.</span></li>
+      <li><span><strong>Who gets Claude,</strong> and which folders each person sees.</span></li>
+      <li><span><strong>Admin access</strong> to Xero and Microsoft 365 for the set-up.</span></li>
+    </ol>
+    <p>Kick-off in January. Once this is working, we can talk about what's next, including engineering and admin rules, procurement, and the agents you want to build.</p>
+    <p class="signoff">Justin Watts, Workshop AI</p>
+  </div>
+</section>
+
+<footer>
+  <p>Workshop AI &middot; Melbourne &middot; Prepared for JE Mech Technologies &middot; December 2026</p>
+</footer>
+
+<script src="lib/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+function centreSec(){[['secg','secbox'],['owng','ownbox']].forEach(([gi,bi])=>{const g=$(gi),bx=$(bi);if(!g||!bx)return;g.removeAttribute('transform');const b=g.getBBox(),x=+bx.getAttribute('x'),y=+bx.getAttribute('y'),w=+bx.getAttribute('width'),hh=+bx.getAttribute('height');g.setAttribute('transform',`translate(${(x+(w-b.width)/2-b.x).toFixed(1)} ${(y+(hh-b.height)/2-b.y).toFixed(1)})`);});}
+centreSec();if(document.fonts)document.fonts.ready.then(centreSec);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=$('office'),tags=$('otags'),card=$('officecard'),stepBox=$('ostep'),qBox=$('oqs');
+let R,scene,cam,built=false,run=false,raf,clock=0,last=0;
+let pos,yaw=0,pitch=-.04,glideJob=null,script=[],scriptT=0;
+let nightT=0,nightGoal=0,tubesOn=4,amb,hemi,sun,winMat,tubes=[],shelves=[],paper,pctx,ptex,orb,orbLight,cone,scanning=false,scanT=0,lasers=[],pulled=[],step=-1,writeTimer=[],inView=false;
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const SH=[
+ {name:'Tender and budget',col:'#A9927D',side:-1,z:3.4,info:'The tender, the budget sheet and its revisions. The financial baseline for the job.'},
+ {name:'Design and engineering',col:'#5A6670',side:1,z:3.4,info:'Drawings, calculations, selections and outsourced drafting, with every revision.'},
+ {name:'Contract and variations',col:'#22333B',side:-1,z:0,info:'The contract, claims, and variations with their approvals.'},
+ {name:'Procurement and POs',col:'#D8C9BA',side:1,z:0,info:'Quotes, purchase orders and sign-offs, including hire orders.'},
+ {name:'Site and programme',col:'#8A7460',side:-1,z:-3.4,info:'Programme, site diaries, ITPs, photos and handover documents.'},
+ {name:'Correspondence',col:'#B9C3C8',side:1,z:-3.4,info:'Emails and letters saved to the job: builder, suppliers and subbies.'}];
+const QS=[
+ ['Does this project have any outstanding hires?',[3,5],'Yes, one. A scissor lift ordered 4 Dec is on day 5 with no off-hire email. The supplier invoice in Xero matches the PO.','Procurement and POs · PO 2417-031 (hire order)\nOutlook · order email 4 Dec, no "off-hired" reply\nXero · Coates invoice, cost code EWP'],
+ ['What is stopping this project from slipping in profitability?',[0,2,3],'Two things. Labour is at 82% of budgeted hours with the job about 60% through, and an $18k variation has been spent but isn\'t approved yet.','Tender and budget · Budget sheet Rev 3, labour tab\nContract and variations · VAR-07, awaiting builder approval\nXero · payroll hours to date'],
+ ['Where is this project up to?',[4,1],'Rough-in is complete on levels 1 and 2. Units are delivered, and commissioning is booked for 20 Jan on the programme.','Site and programme · Programme Rev 5, p 2\nSite and programme · Site diary 11 Dec\nDesign and engineering · Commissioning plan Rev A'],
+ ['How far from completion?',[4,2],'About six weeks on the current programme. Practical completion is 30 Jan, and 74% of the contract has been claimed.','Site and programme · Programme Rev 5, p 1\nContract and variations · Progress claim 6\nTender and budget · Budget sheet Rev 3, claims tab']];
+const STEPS=['The folder','End of day','Overnight','Map rewrites','Ask it'];const ORDER=[0,2,3,4,5];
+const lin=c=>new THREE.Color(c).convertSRGBToLinear();
+const M=(c,r=.85,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:lin(c),roughness:r},o));
+const ROWS_OLD=[['M-101','Level 1 duct layout','Rev C','p 1'],['M-201','Plant room','Rev B','p 1'],['Calc','Heat load','Rev 2','p 4'],['Budget','Budget sheet','Rev 3',''],['PO 031','Scissor lift hire','4 Dec',''],['VAR-07','Variation','pending',''],['Diary','Site diary','10 Dec','']];
+
+function showCard(h,p,pre){card.innerHTML='';const H=document.createElement('h4');H.textContent=h;card.append(H);if(p){const P=document.createElement('div');P.textContent=p;card.append(P);}if(pre){const x=document.createElement('pre');x.textContent=pre;card.append(x);}}
+stepBox.innerHTML=STEPS.map((t,i)=>`<button type="button" data-i="${ORDER[i]}"><b>${i+1}</b>${esc(t)}</button>`).join('');
+qBox.innerHTML='<p>Questions the sweep asks every morning. Pick one.</p>'+QS.map((q,i)=>`<button type="button" data-i="${i}">${esc(q[0])}</button>`).join('');
+
+if(!window.THREE){showCard('3D view unavailable','This view needs a newer browser. The steps below still explain how the index works.');}
+
+function drawPaper(gen,rows,n,hot){const g=pctx,w=768,h=960;g.fillStyle='#fbfaf7';g.fillRect(0,0,w,h);g.fillStyle='#22333B';g.fillRect(0,0,w,96);
+  g.fillStyle='#fff';g.font='700 46px "JetBrains Mono",monospace';g.fillText('index.md',36,64);
+  g.fillStyle='#8A7460';g.font='500 26px "JetBrains Mono",monospace';g.fillText('Generated '+gen,36,150);
+  g.strokeStyle='#e2dcd3';g.lineWidth=3;g.beginPath();g.moveTo(36,176);g.lineTo(w-36,176);g.stroke();
+  rows.slice(0,n).forEach((r,i)=>{const y=236+i*96;if(i===hot){g.fillStyle='#EFE6DC';g.fillRect(24,y-50,w-48,80);}
+    g.fillStyle='#151413';g.font='700 30px "Instrument Sans",sans-serif';g.fillText(r[0],40,y);g.font='400 30px "Instrument Sans",sans-serif';g.fillText(r[1],210,y);
+    g.fillStyle=i===hot?'#8A7460':'#8C969D';g.font='600 28px "JetBrains Mono",monospace';g.textAlign='right';g.fillText([r[2],r[3]].filter(Boolean).join('  '),w-40,y);g.textAlign='left';});
+  if(ptex)ptex.needsUpdate=true;}
+
+function build(){if(!window.THREE)return false;
+  try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true});}catch(e){return false;}
+  R.setPixelRatio(Math.min(2,devicePixelRatio));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+  R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;
+  scene=new THREE.Scene();scene.background=lin('#2a2622');scene.fog=new THREE.Fog(lin('#2a2622'),12,26);
+  cam=new THREE.PerspectiveCamera(60,1,.05,60);pos=V(0,1.6,7.6);
+  amb=new THREE.AmbientLight(lin('#fff1dc'),.25);scene.add(amb);
+  hemi=new THREE.HemisphereLight(lin('#fff4e2'),lin('#4a3f35'),.5);scene.add(hemi);
+  sun=new THREE.DirectionalLight(lin('#ffe2b0'),1.1);sun.position.set(-4,7,-12);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-8,right:8,top:12,bottom:-12,far:40});scene.add(sun);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(8,20),M('#b9ad9c',.95));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+  const path=new THREE.Mesh(new THREE.PlaneGeometry(1.8,15),M('#cfc5b5',.9));path.rotation.x=-Math.PI/2;path.position.set(0,.003,.6);path.receiveShadow=true;scene.add(path);
+  [-.9,.9].forEach(x=>{const s=new THREE.Mesh(new THREE.PlaneGeometry(.05,15),new THREE.MeshBasicMaterial({color:lin('#A9927D')}));s.rotation.x=-Math.PI/2;s.position.set(x,.005,.6);scene.add(s);});
+  const wallM=M('#e9e2d6',.95);[[0,1.7,-9.5,0,8],[0,1.7,9.5,Math.PI,8],[-3.6,1.7,0,Math.PI/2,20],[3.6,1.7,0,-Math.PI/2,20]].forEach(([x,y,z,r,w])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,3.4),wallM);m.position.set(x,y,z);m.rotation.y=r;m.receiveShadow=true;scene.add(m);});
+  const ceil=new THREE.Mesh(new THREE.PlaneGeometry(8,20),M('#d6cdbf'));ceil.rotation.x=Math.PI/2;ceil.position.y=3.4;scene.add(ceil);
+  winMat=new THREE.MeshBasicMaterial({color:lin('#bfd6e2')});const win=new THREE.Mesh(new THREE.PlaneGeometry(4,1.5),winMat);win.position.set(0,2.2,-9.49);scene.add(win);
+  const mull=M('#5b4a3a');[-2,0,2].forEach(x=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.08,1.6,.06),mull);b.position.set(x,2.2,-9.46);scene.add(b);});
+  for(let i=0;i<4;i++){const t=new THREE.Mesh(new THREE.BoxGeometry(.18,.06,2.6),new THREE.MeshStandardMaterial({color:lin('#ffffff'),emissive:lin('#fff6e6'),emissiveIntensity:1.6}));t.position.set(0,3.36,6-i*4);scene.add(t);
+    const pl=new THREE.PointLight(lin('#fff1dc'),.55,9,2);pl.position.set(0,3.1,6-i*4);scene.add(pl);tubes.push({t,pl});}
+  SH.forEach((s,si)=>{const g=new THREE.Group();const frame=M('#5b4a3a',.7);const books=[];
+    const side=new THREE.BoxGeometry(.06,2.4,.55);[-1.35,1.35].forEach(x=>{const m=new THREE.Mesh(side,frame);m.position.set(x,1.2,0);m.castShadow=true;g.add(m);});
+    const back=new THREE.Mesh(new THREE.BoxGeometry(2.7,2.4,.04),M('#4a3d31'));back.position.set(0,1.2,-.26);g.add(back);
+    for(let i=0;i<4;i++){const sh=new THREE.Mesh(new THREE.BoxGeometry(2.76,.05,.55),frame);sh.position.set(0,.12+i*.68,0);sh.castShadow=true;sh.receiveShadow=true;g.add(sh);
+      if(i<3){let x=-1.28;while(x<1.22){const w=.07+Math.random()*.07,h=.42+Math.random()*.16;const base=new THREE.Color(s.col).offsetHSL(0,0,(Math.random()-.5)*.14);
+        const bm=new THREE.MeshStandardMaterial({color:base.convertSRGBToLinear(),roughness:.6,emissive:lin('#E8C9A4'),emissiveIntensity:0});
+        const bk=new THREE.Mesh(new THREE.BoxGeometry(w,h,.4),bm);bk.position.set(x+w/2,.145+i*.68+h/2,0);bk.castShadow=true;bk.userData={glow:0,read:0,home:bk.position.clone()};g.add(bk);books.push(bk);x+=w+.012;}}}
+    g.position.set(s.side*2.9,0,s.z);g.rotation.y=s.side<0?Math.PI/2:-Math.PI/2;g.userData={shelf:si,books};scene.add(g);shelves.push(g);});
+  const tg=new THREE.Group();const top=new THREE.Mesh(new THREE.BoxGeometry(2.4,.08,1.2),M('#7a6450',.55));top.position.y=.92;top.castShadow=true;top.receiveShadow=true;tg.add(top);
+  [[-1.1,-.5],[1.1,-.5],[-1.1,.5],[1.1,.5]].forEach(([x,z])=>{const l=new THREE.Mesh(new THREE.BoxGeometry(.07,.92,.07),M('#4b3d30'));l.position.set(x,.46,z);l.castShadow=true;tg.add(l);});
+  const lect=new THREE.Mesh(new THREE.BoxGeometry(1.1,1.36,.05),M('#4b3d30'));lect.position.set(0,1.45,-.05);lect.rotation.x=-.42;lect.castShadow=true;tg.add(lect);
+  const pc=document.createElement('canvas');pc.width=768;pc.height=960;pctx=pc.getContext('2d');drawPaper('Tue 15 Dec, 2:12 am',ROWS_OLD,7,-1);ptex=new THREE.CanvasTexture(pc);ptex.encoding=THREE.sRGBEncoding;ptex.anisotropy=8;
+  paper=new THREE.Mesh(new THREE.PlaneGeometry(1,1.25),new THREE.MeshStandardMaterial({map:ptex,roughness:.9,emissive:lin('#ffffff'),emissiveMap:ptex,emissiveIntensity:.15}));
+  paper.position.set(0,1.46,-.015);paper.rotation.x=-.42;tg.add(paper);
+  tg.position.set(0,0,-6.4);tg.userData={table:1};scene.add(tg);
+  orb=new THREE.Mesh(new THREE.SphereGeometry(.12,24,16),new THREE.MeshBasicMaterial({color:lin('#ffe9cc')}));orb.visible=false;scene.add(orb);
+  orbLight=new THREE.PointLight(lin('#E8C9A4'),0,6,2);scene.add(orbLight);
+  const cg=new THREE.ConeGeometry(.55,1,40,1,true);cg.translate(0,-.5,0);
+  cone=new THREE.Mesh(cg,new THREE.MeshBasicMaterial({color:lin('#E8C9A4'),transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));cone.visible=false;scene.add(cone);
+  built=true;return true;}
+
+function resize(){if(!R)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+function glide(goal,gy,gp,ms=1800){if(RM)ms=1;const s=pos.clone(),sy=yaw,sp=pitch;let d=gy-sy;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;const t0=performance.now();
+  glideJob=now=>{const k=Math.min(1,(now-t0)/ms);const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;pos.lerpVectors(s,goal,e);yaw=sy+d*e;pitch=sp+(gp-sp)*e;if(k>=1)glideJob=null;};}
+function bookOf(si,pick){const b=shelves[si].userData.books;return b[pick%b.length];}
+function clearLasers(){lasers.forEach(l=>scene.remove(l.m,l.dot));lasers=[];pulled.forEach(p=>{p.position.copy(p.userData.home);p.material.emissiveIntensity=p.userData.read*.25;});pulled=[];}
+function laser(list){clearLasers();list.forEach((si,j)=>{const bk=bookOf(si,11+si*3);bk.position.z=bk.userData.home.z+.32;bk.material.emissiveIntensity=1.2;pulled.push(bk);
+  const from=V(0,1.75,-6.42),to=bk.getWorldPosition(V());const dir=to.clone().sub(from);const len=dir.length();
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1,10),new THREE.MeshBasicMaterial({color:lin('#ff7a5c'),transparent:true,opacity:.95,blending:THREE.AdditiveBlending}));m.geometry.translate(0,.5,0);
+  m.quaternion.setFromUnitVectors(V(0,1,0),dir.clone().normalize());m.position.copy(from);m.scale.y=.001;scene.add(m);
+  const dot=new THREE.Mesh(new THREE.SphereGeometry(.07,16,12),new THREE.MeshBasicMaterial({color:lin('#ffb199')}));dot.position.copy(to);dot.visible=false;scene.add(dot);
+  lasers.push({m,dot,len,t:performance.now()+j*250,si});});}
+function resetPaper(){writeTimer.forEach(clearTimeout);writeTimer=[];if(pctx)drawPaper('Tue 15 Dec, 2:12 am',ROWS_OLD,7,-1);if(paper)paper.material.emissiveIntensity=.15;}
+function writePaper(){writeTimer.forEach(clearTimeout);writeTimer=[];const NEW=ROWS_OLD.map(r=>r.slice());NEW[0][2]='Rev D';
+  drawPaper('Wed 16 Dec, 2:14 am',NEW,0,-1);paper.material.emissiveIntensity=.55;
+  NEW.forEach((_,i)=>writeTimer.push(setTimeout(()=>drawPaper('Wed 16 Dec, 2:14 am',NEW,i+1,0),RM?0:500+i*320)));}
+
+function setStep(n){step=n;const pos5=ORDER.indexOf(n);[...stepBox.children].forEach((b,i)=>{b.classList.toggle('on',i===pos5);b.classList.toggle('done',i<pos5);});const nb=$('onext');if(pos5<ORDER.length-1){nb.hidden=false;nb.dataset.i=ORDER[pos5+1];nb.textContent='Next: '+STEPS[pos5+1]+' \u2192';}else nb.hidden=true;qBox.classList.toggle('on',n===5);
+  [...qBox.querySelectorAll('button')].forEach(x=>x.classList.remove('on'));
+  const T=$('otitle');T.textContent=['Walk into the job folder','One shelf for each subfolder','End of the day','Overnight, the index reads every shelf','The map rewrites itself','Ask it anything'][n];
+  const txt=[
+   ['This is a job folder','Every shelf is one of the subfolders in your job template. Hundreds of files, and they change every week. Finding one answer by hand means knowing which shelf, which file and which page.'],
+   ['The shelves','Claude can open any of these, but on its own it has to search them every time. On a big job it runs out of room before it has read everything, and that is when it guesses.'],
+   ['5:30 pm. Everyone goes home.','The lights go off. Drawings were revised today, a PO went out, a site diary was saved. Nobody touches the folder until morning.'],
+   ['11:02 pm','The index agent starts at the door and walks every shelf. On the first night it reads everything. After that it only re-reads what is new or changed, so it is quick and cheap.'],
+   ['2:14 am','index.md is rewritten: every document, what it is, its revision and where it lives. One drawing changed today, so one row changed. Nothing is moved or edited in your folders.'],
+   ['Morning','Claude reads the map first, then goes straight to the right shelf, file and page, and tells you where it found the answer. These are the questions your project sweep will ask of every job.']][n];
+  if(!built){showCard(txt[0],txt[1]);return;}
+  script=[];scanning=false;orb.visible=cone.visible=false;orbLight.intensity=0;if(n!==5)clearLasers();
+  if(n===0){nightGoal=0;tubesOn=4;resetPaper();glide(V(0,1.6,7.6),0,-.04);showCard(txt[0],txt[1]);}
+  if(n===1){nightGoal=0;tubesOn=4;const L=.75;script=[[V(0,1.6,5.4),L,0],[V(0,1.6,5.0),-L,1],[V(0,1.6,2.0),L,2],[V(0,1.6,1.6),-L,3],[V(0,1.6,-1.4),L,4],[V(0,1.6,-1.8),-L,5],[V(0,1.7,-3.4),0,-1]];scriptT=0;showCard(txt[0],txt[1]);}
+  if(n===2){nightGoal=1;tubesOn=4;[3,2,1,0].forEach((v,i)=>writeTimer.push(setTimeout(()=>{if(step===2)tubesOn=v;},RM?0:600+i*550)));glide(V(0,2.1,7.4),0,-.06,2200);showCard(txt[0],txt[1]);}
+  if(n===3){nightGoal=1;tubesOn=0;glide(V(0,2.3,7.4),0,-.1,1200);scanning=true;scanT=0;orb.visible=cone.visible=true;
+    shelves.forEach(g=>g.userData.books.forEach(b=>{b.userData.read=0;b.userData.glow=0;}));showCard(txt[0],txt[1]);}
+  if(n===4){nightGoal=1;tubesOn=0;glide(V(0,2.0,-3.6),0,-.3,2000);writePaper();showCard(txt[0],txt[1],'M-101 Level 1 duct layout   Rev C → Rev D');}
+  if(n===5){nightGoal=0;tubesOn=4;glide(V(0,2.8,6.6),0,-.17,2200);showCard(txt[0],txt[1]);}}
+
+stepBox.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setStep(+b.dataset.i);});$('onext').addEventListener('click',e=>setStep(+e.currentTarget.dataset.i));
+qBox.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=QS[+b.dataset.i];[...qBox.querySelectorAll('button')].forEach(x=>x.classList.toggle('on',x===b));if(built)laser(q[1]);showCard(q[0],q[2],q[3]);});
+
+function placeTags(){const w=cv.clientWidth,h=cv.clientHeight;const items=[...shelves.map((g,i)=>[g,SH[i].name,V(0,2.62,0),i]),[scene.children.find(o=>o.userData&&o.userData.table),'index.md',V(0,2.3,0),-1]];
+  if(tags.children.length!==items.length)tags.innerHTML=items.map(()=>'<div class="tag3"></div>').join('');
+  const hot=lasers.map(l=>l.si);
+  items.forEach(([o,n,off,si],i)=>{const v=off.clone();o.localToWorld(v);const dist=v.distanceTo(cam.position);v.project(cam);const el=tags.children[i];const ty=(1-v.y)/2*h;
+    if(v.z>1||Math.abs(v.x)>1.05||v.y>1||v.y<-1||ty<h*.16||dist>17||(w<560&&si!==-1&&!hot.includes(si))){el.style.display='none';return;}
+    el.style.display='block';el.textContent=n;el.classList.toggle('hot',si===-1||hot.includes(si));el.style.left=((v.x+1)/2*w)+'px';el.style.top=ty+'px';});}
+
+function frame(now){if(!run)return;raf=requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;clock+=dt;
+  if(glideJob)glideJob(now);
+  if(script.length&&!glideJob){scriptT+=dt;if(scriptT>2.2||scriptT===dt){const [p,y,si]=script.shift();glide(p,y,-.06,3400);scriptT=0;
+      if(si>=0)showCard(SH[si].name,SH[si].info);else showCard('Finding one answer by hand','Which shelf, which file, which page? Usually you ask someone, or go looking.');}}
+  cam.position.copy(pos);cam.rotation.set(pitch,yaw,0,'YXZ');
+  nightT+=(nightGoal-nightT)*Math.min(1,dt*1.6);
+  amb.intensity=.25-.2*nightT;hemi.intensity=.5-.44*nightT;sun.intensity=1.1*(1-nightT);
+  winMat.color.copy(lin('#bfd6e2')).lerp(lin('#14202e'),nightT);scene.background.copy(lin('#2a2622')).lerp(lin('#0c0b0a'),nightT);scene.fog.color.copy(scene.background);
+  tubes.forEach((o,i)=>{const on=nightGoal<.5||i<tubesOn;o.t.material.emissiveIntensity+=((on?1.6:0)-o.t.material.emissiveIntensity)*Math.min(1,dt*(on?3:8)*(1+i));o.pl.intensity=.55*o.t.material.emissiveIntensity/1.6;});
+  if(scanning){scanT+=dt;const D=RM?.5:11;const k=Math.min(1,scanT/D);const oz=6.2-k*10.4;const ox=Math.sin(scanT*.9)*.2;orb.position.set(ox,2.75+Math.sin(scanT*3)*.05,oz);orbLight.position.copy(orb.position);orbLight.intensity=1.4;
+    const side=Math.sin(scanT*2.1);const tx=side*2.55,tz=oz-.4,ty=.9+Math.abs(Math.sin(scanT*1.3))*1.1;const tgt=V(tx,ty,tz);const dir=tgt.clone().sub(orb.position);const len=dir.length();
+    cone.position.copy(orb.position);cone.quaternion.setFromUnitVectors(V(0,-1,0),dir.normalize());cone.scale.set(1,len,1);
+    shelves.forEach(g=>g.userData.books.forEach(b=>{const wp=b.getWorldPosition(V());const d=Math.hypot(wp.x-tx,wp.z-tz,(wp.y-ty)*.6);if(d<.75||RM){b.userData.glow=1;b.userData.read=1;}}));
+    const mins=Math.round(23*60+2+k*(26*60+12-(23*60+2)));const hh=Math.floor(mins/60)%24,mm=mins%60;const ts=((hh%12)||12)+':'+String(mm).padStart(2,'0')+(hh<12?' am':' pm');
+    const near=SH.reduce((a,s,i)=>Math.abs(s.z-oz)<Math.abs(SH[a].z-oz)?i:a,0);
+    if(clock%.25<dt){const h4=card.querySelector('h4');if(h4)h4.textContent=ts+(k<1?' · reading '+SH[near].name.toLowerCase():'');}
+    if(k>=1){scanning=false;orb.visible=cone.visible=false;orbLight.intensity=0;showCard('2:12 am','Every shelf read. Tomorrow night it only re-reads what\'s new or changed.');}}
+  shelves.forEach(g=>g.userData.books.forEach(b=>{if(pulled.includes(b))return;b.userData.glow*=Math.pow(.25,dt);b.material.emissiveIntensity=b.userData.glow*1.3+b.userData.read*.18*nightT;}));
+  lasers.forEach(l=>{const k=Math.max(0,Math.min(1,(now-l.t)/700));l.m.scale.y=Math.max(.001,l.len*k);if(k>=1)l.dot.visible=true;l.dot.scale.setScalar(1+.25*Math.sin(now/120));});
+  pulled.forEach(p=>{p.material.emissiveIntensity=.8+.4*Math.sin(now/180);});
+  R.render(scene,cam);placeTags();}
+
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch};});
+cv.addEventListener('pointermove',e=>{if(!drag)return;glideJob=null;script=[];yaw=drag.yaw+(e.clientX-drag.x)*.004;pitch=Math.max(-.9,Math.min(.6,drag.pitch+(e.clientY-drag.y)*.003));});
+addEventListener('pointerup',()=>{drag=null;});cv.addEventListener('pointercancel',()=>{drag=null;});
+
+function start(){if(run||!built)return;resize();run=true;last=0;raf=requestAnimationFrame(frame);}
+function stop(){run=false;cancelAnimationFrame(raf);}
+if(window.THREE&&build()){const ro=new ResizeObserver(resize);ro.observe(cv);
+  const io=new IntersectionObserver(es=>{inView=es[0].isIntersecting;inView?start():stop();},{threshold:.05});io.observe($('walk'));}
+else if(window.THREE){showCard('3D view unavailable','This view needs a newer browser. The steps below still explain how the index works.');}
+setStep(0);
+}
+</script>
+</body></html>
