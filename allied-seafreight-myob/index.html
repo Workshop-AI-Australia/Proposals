@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Workshop AI: MYOB bills proposal for Allied Seafreight Logistics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#F2F4F3;--paper-2:#E7E9E8;--paper-warm:#E9EBEA;
+    --ink:#22333B;--ink-soft:#5A6670;--ink-faint:#8C969D;
+    --accent:#A9927D;--accent-deep:#8A7460;--accent-soft:#D8C9BA;
+    --jet:#22333B;--jet-2:#2C3F49;
+    --muted:#C9CDCB;--line:rgba(34,51,59,0.12);--line-soft:#DDE0DF;
+    --on-dark:#F2F4F3;--on-dark-soft:rgba(242,244,243,0.74);--on-dark-faint:rgba(242,244,243,0.5);
+    --highlight:#E7E2DB;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:"Instrument Sans",sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  .page{max-width:880px;margin:0 auto;padding:0 40px}
+  h1,h2,h3{font-family:"Archivo",sans-serif;font-weight:800;line-height:1.05;letter-spacing:-0.01em}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent-deep)}
+
+  /* Cover */
+  .cover{background:var(--jet);color:var(--on-dark);padding:96px 0 64px;border-bottom:none;position:relative;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%)}
+  .cover > *{max-width:800px;margin-left:auto;margin-right:auto}
+  .cover .eyebrow{color:var(--accent);opacity:0;animation:rise .7s ease forwards}
+  .cover h1{color:var(--on-dark);font-size:clamp(38px,6.4vw,66px);font-weight:900;text-transform:uppercase;letter-spacing:-0.01em;margin:22px 0 26px;max-width:15ch;opacity:0;animation:rise .7s ease .08s forwards}
+  .cover h1 em{font-style:normal;color:var(--accent)}
+  .cover .lede{font-size:clamp(18px,2.1vw,21px);color:var(--on-dark-soft);max-width:62ch;opacity:0;animation:rise .7s ease .16s forwards}
+  .cover-meta{margin-top:40px;display:flex;gap:48px;flex-wrap:wrap;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:0.06em;color:var(--on-dark-faint);opacity:0;animation:rise .7s ease .24s forwards}
+  .cover-meta div{display:flex;flex-direction:column;gap:5px}
+  .cover-meta strong{font-family:"Archivo",sans-serif;color:var(--on-dark);font-weight:700}
+
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(26px,3.4vw,38px);font-weight:900;text-transform:uppercase;margin-bottom:18px;max-width:24ch}
+  h2 .num{display:flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:500;color:var(--accent-deep);letter-spacing:0.1em;margin-bottom:12px;text-transform:uppercase}
+  h2 .num::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+  .intro{font-size:18px;color:var(--ink-soft);max-width:64ch;margin-bottom:8px}
+  .intro + .intro{margin-top:14px}
+
+  /* Dark band sections */
+  .dark{background:var(--jet);color:var(--on-dark);border-bottom:none;position:relative;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%)}
+  .dark > *{max-width:800px;margin-left:auto;margin-right:auto}
+  .dark h2{color:var(--on-dark)}
+  .dark h2 .num{color:var(--accent)}
+  .dark .intro{color:var(--on-dark-soft)}
+  .dark .gate-note{color:var(--on-dark-soft)}
+  .dark .q{background:rgba(242,244,243,0.05);border-color:rgba(242,244,243,0.16)}
+  .dark .q .qn{color:var(--accent)}
+  .dark .q h4{color:var(--on-dark)}
+  .dark .q p{color:var(--on-dark-soft)}
+  .dark .epilogue p, .dark.epilogue p{color:var(--on-dark-soft)}
+  .dark .signoff{color:var(--on-dark-soft)}
+  .dark .signoff strong{color:var(--on-dark)}
+  .dark-wrap{background:var(--jet)}
+
+  /* Diagram frame */
+  .dia{margin:36px 0 8px;padding:32px 28px;background:var(--jet);border:1px solid rgba(242,244,243,0.12);border-radius:8px}
+  .dia svg{width:100%;height:auto;display:block;max-width:760px;margin:0 auto}
+  .dia-cap{text-align:center;margin-top:18px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--on-dark-faint);letter-spacing:0.08em;text-transform:uppercase}
+
+  /* Scene / pull */
+  .scene{display:grid;grid-template-columns:1fr;gap:0;background:var(--paper-2);border-left:4px solid var(--accent);padding:28px 32px;margin:32px 0;border-radius:4px}
+  .scene .scene-label{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:12px;font-weight:500}
+  .scene p{font-family:"Archivo",sans-serif;font-weight:700;font-size:18px;line-height:1.45;color:var(--ink);max-width:none}
+  .scene p + p{margin-top:10px}
+
+  /* Three-col */
+  .three{display:grid;grid-template-columns:1fr;gap:28px;margin-top:32px}
+  @media(min-width:760px){.three{grid-template-columns:repeat(3,1fr);gap:32px}}
+  .three .bar{width:34px;height:3px;background:var(--accent);margin-bottom:14px}
+  .three h3{font-size:18px;font-weight:800;margin-bottom:8px}
+  .three p{font-size:15px;color:var(--ink-soft)}
+
+  /* Gate (four questions) */
+  .gate{display:grid;grid-template-columns:1fr;gap:14px;margin-top:32px}
+  @media(min-width:680px){.gate{grid-template-columns:repeat(2,1fr);gap:16px}}
+  .q{background:var(--paper);border:1px solid var(--line-soft);border-radius:8px;padding:20px 22px;display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:start}
+  .q .qn{font-family:"Archivo",sans-serif;font-size:24px;font-weight:900;color:var(--accent-deep);line-height:1}
+  .q h4{font-family:"Archivo",sans-serif;font-size:16px;font-weight:800;margin-bottom:3px}
+  .q p{font-size:14.5px;color:var(--ink-soft);margin:0}
+  .gate-note{margin-top:18px;font-size:15px;color:var(--ink-soft);font-style:italic;max-width:64ch}
+
+  /* Steps (units of work) */
+  .steps{margin-top:32px;display:grid;grid-template-columns:1fr;gap:0}
+  .step{display:grid;grid-template-columns:46px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+  @media(min-width:720px){.step{grid-template-columns:60px 1fr;gap:28px}}
+  .step:last-child{border-bottom:1px solid var(--line)}
+  .step-n{font-family:"Archivo",sans-serif;font-weight:900;font-size:19px;color:var(--jet);width:46px;height:46px;border:2px solid var(--jet);border-radius:50%;display:flex;align-items:center;justify-content:center}
+  @media(min-width:720px){.step-n{width:60px;height:60px;font-size:24px}}
+  .step.first .step-n{border-color:var(--accent);color:var(--accent-deep);background:rgba(169,146,125,0.12)}
+  .step-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:6px}
+  .step h3{font-size:clamp(19px,2.3vw,23px);font-weight:800;text-transform:uppercase;letter-spacing:-0.005em}
+  .step .tag{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:4px 9px;color:var(--jet);border:1px solid var(--muted);border-radius:4px}
+  .step.first .tag{color:var(--accent-deep);border-color:var(--accent);background:rgba(169,146,125,0.12)}
+  .step p{font-size:15.5px;color:var(--ink-soft);max-width:62ch}
+
+  /* Scope */
+  .scope{display:grid;grid-template-columns:1fr;gap:28px;margin-top:28px}
+  @media(min-width:680px){.scope{grid-template-columns:1fr 1fr;gap:32px}}
+  .scope-col h4{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px;font-weight:500}
+  .scope-col.in h4{color:var(--accent-deep)}
+  .scope-col.out h4{color:var(--ink-faint)}
+  .scope-col ul{list-style:none}
+  .scope-col li{padding:9px 0 9px 22px;font-size:15px;color:var(--ink-soft);border-top:1px solid var(--line-soft);position:relative;line-height:1.5}
+  .scope-col li:last-child{border-bottom:1px solid var(--line-soft)}
+  .scope-col.in li::before{content:"+";position:absolute;left:0;color:var(--accent-deep);font-weight:700}
+  .scope-col.out li::before{content:"\2013";position:absolute;left:0;color:var(--ink-faint)}
+
+  /* Investment */
+  .invest{background:var(--ink);color:var(--paper);padding:40px 44px;border-radius:4px;margin:32px 0}
+  .invest-row{display:grid;grid-template-columns:1fr;gap:28px}
+  @media(min-width:640px){.invest-row{grid-template-columns:1fr 1px 1fr;gap:40px}}
+  .dark > p, .dark.epilogue > p{max-width:800px}
+  .invest-block .invest-label{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:12px}
+  .invest-amount{font-family:"Archivo",sans-serif;font-size:46px;font-weight:800;line-height:1;letter-spacing:-0.02em;margin-bottom:8px}
+  .invest-amount span{font-size:18px;color:var(--accent-soft)}
+  .invest-detail{font-size:14px;color:var(--paper-2);opacity:0.85;max-width:34ch}
+  .invest-divide{height:1px;background:rgba(250,247,242,0.16);margin:4px 0}
+  @media(min-width:640px){.invest-divide{width:1px;height:auto;margin:0}}
+
+  .callout{background:var(--highlight);padding:20px 24px;border-radius:8px;margin:24px 0;border-left:4px solid var(--accent)}
+  .callout p{margin:0;font-size:15px;color:var(--ink-soft);line-height:1.55}
+  .callout strong{color:var(--ink)}
+
+  /* Placeholder (proof point to come) */
+  .placeholder{margin-top:28px;padding:40px 32px;border:1.5px dashed var(--muted);border-radius:8px;background:var(--paper-2);text-align:center}
+  .placeholder .ph-label{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px}
+  .placeholder p{font-family:"Archivo",sans-serif;font-weight:700;font-size:17px;color:var(--ink-soft);max-width:54ch;margin:0 auto}
+
+  .epilogue p{font-size:17px;line-height:1.6;color:var(--ink-soft);max-width:62ch;margin-bottom:16px}
+  .signoff{margin-top:40px;font-size:16px;color:var(--ink-soft)}
+  .signoff strong{display:block;font-family:"Archivo",sans-serif;color:var(--ink);font-weight:800;margin-top:4px}
+  footer{background:var(--jet);color:var(--on-dark);padding:40px 0 56px;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%)}
+  footer > *{max-width:800px;margin-left:auto;margin-right:auto}
+  footer p{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:0.06em;color:var(--on-dark-faint)}
+
+  .reveal{opacity:0;transform:translateY(16px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .cover .eyebrow,.cover h1,.cover .lede,.cover-meta{transform:translateY(14px)}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none}.cover .eyebrow,.cover h1,.cover .lede,.cover-meta{transform:none;opacity:1}}
+
+  @media(max-width:640px){
+    .page{padding:0 22px}
+    .cover{padding:60px 0 44px}
+    .invest{padding:30px 26px}
+  }
+  svg text{font-family:"Instrument Sans",sans-serif}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="cover">
+    <div class="eyebrow">Workshop AI &middot; For Nish and Janice &middot; Allied Seafreight Logistics</div>
+    <h1>Subbie bills, <em>straight into MYOB.</em></h1>
+    <p class="lede">The runsheet workbook already builds the week's subbie bills. Today they still go through an import file, and MYOB brings them in without the TPAR tick. This proposal covers two ways to fix that through MYOB's own connection: one that sends the bills straight in, ticked, and a smaller one that only fixes the tick.</p>
+    <div class="cover-meta">
+      <div><span>Prepared by</span><strong>Justin Watts</strong></div>
+      <div><span>Date</span><strong>December 2026</strong></div>
+      <div><span>Recommended</span><strong>$6,000 + GST</strong></div>
+    </div>
+  </header>
+
+  <section class="reveal">
+    <h2><span class="num">01 &middot; Where things are now</span>One import, one missing tick.</h2>
+    <p class="intro">Once the runsheet costing work is signed off, the workbook produces the MYOB import file each week: one bill per driver per day, about 150 a week, with the right supplier, bill number and due date. Nish then imports that file into MYOB by hand.</p>
+    <p class="intro">The catch is TPAR. MYOB ignores the supplier card's "Report Taxable Payments" setting on imported bills, and the import file has no field to set it. So every imported bill comes in unticked, and with around 100 subbies a year, fixing that by hand before you lodge is a real job. The only way to set the tick on each bill is MYOB's own connection, the API.</p>
+
+    <div class="dia">
+      <svg viewBox="0 0 760 300" role="img" aria-label="Today: the workbook builds an import file, Nish imports it, and bills land in MYOB without the TPAR tick. Option B: the workbook sends the bills straight to MYOB with the tick set, and shows the result for each bill.">
+        <text x="20" y="26" font-family="JetBrains Mono,monospace" font-size="11" letter-spacing="0.06em" fill="rgba(242,244,243,0.78)" font-weight="600">TODAY</text>
+
+        <rect x="20" y="40" width="160" height="58" rx="7" fill="#F2F4F3" stroke="#22333B" stroke-width="1.4"/>
+        <text x="100" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="#22333B">Build Pay Files</text>
+        <text x="100" y="82" text-anchor="middle" font-size="11.5" fill="#5A6670">in the workbook</text>
+
+        <rect x="210" y="40" width="160" height="58" rx="7" fill="#F2F4F3" stroke="#22333B" stroke-width="1.4"/>
+        <text x="290" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="#22333B">Import file saved</text>
+        <text x="290" y="82" text-anchor="middle" font-size="11.5" fill="#5A6670">about 150 bills a week</text>
+
+        <rect x="400" y="40" width="160" height="58" rx="7" fill="#F2F4F3" stroke="#22333B" stroke-width="1.4"/>
+        <text x="480" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="#22333B">Nish imports it</text>
+        <text x="480" y="82" text-anchor="middle" font-size="11.5" fill="#5A6670">by hand in MYOB</text>
+
+        <rect x="590" y="40" width="150" height="58" rx="7" fill="#E7DED5" stroke="#A9927D" stroke-width="1.7"/>
+        <text x="665" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8A7460">Bills in MYOB</text>
+        <text x="665" y="82" text-anchor="middle" font-size="11.5" fill="#5A6670">TPAR not ticked</text>
+
+        <line x1="180" y1="69" x2="208" y2="69" stroke="rgba(242,244,243,0.55)" stroke-width="1.3"/>
+        <polygon points="208,69 201,65.5 201,72.5" fill="rgba(242,244,243,0.55)"/>
+        <line x1="370" y1="69" x2="398" y2="69" stroke="rgba(242,244,243,0.55)" stroke-width="1.3"/>
+        <polygon points="398,69 391,65.5 391,72.5" fill="rgba(242,244,243,0.55)"/>
+        <line x1="560" y1="69" x2="588" y2="69" stroke="rgba(242,244,243,0.55)" stroke-width="1.3"/>
+        <polygon points="588,69 581,65.5 581,72.5" fill="rgba(242,244,243,0.55)"/>
+
+        <line x1="20" y1="132" x2="740" y2="132" stroke="#F2F4F3" stroke-width="0.75" opacity="0.18"/>
+
+        <text x="20" y="164" font-family="JetBrains Mono,monospace" font-size="11" letter-spacing="0.06em" fill="rgba(242,244,243,0.78)" font-weight="600">OPTION B &middot; BILLS STRAIGHT IN</text>
+
+        <rect x="20" y="178" width="160" height="58" rx="7" fill="#F2F4F3" stroke="#22333B" stroke-width="1.4"/>
+        <text x="100" y="202" text-anchor="middle" font-size="13.5" font-weight="700" fill="#22333B">Build Pay Files</text>
+        <text x="100" y="220" text-anchor="middle" font-size="11.5" fill="#5A6670">same as now</text>
+
+        <rect x="210" y="178" width="160" height="58" rx="7" fill="#E7DED5" stroke="#A9927D" stroke-width="1.7"/>
+        <text x="290" y="202" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8A7460">Send to MYOB</text>
+        <text x="290" y="220" text-anchor="middle" font-size="11.5" fill="#5A6670">one click, no import</text>
+
+        <rect x="400" y="178" width="160" height="58" rx="7" fill="#F2F4F3" stroke="#A9927D" stroke-width="1.5"/>
+        <text x="480" y="202" text-anchor="middle" font-size="13.5" font-weight="700" fill="#22333B">Bills in MYOB</text>
+        <text x="480" y="220" text-anchor="middle" font-size="11.5" fill="#5A6670">TPAR ticked</text>
+
+        <rect x="590" y="178" width="150" height="58" rx="7" fill="#F2F4F3" stroke="#A9927D" stroke-width="1.5"/>
+        <text x="665" y="202" text-anchor="middle" font-size="13.5" font-weight="700" fill="#22333B">Result shown</text>
+        <text x="665" y="220" text-anchor="middle" font-size="11.5" fill="#5A6670">sent or error, per bill</text>
+
+        <line x1="180" y1="207" x2="208" y2="207" stroke="rgba(242,244,243,0.55)" stroke-width="1.3"/>
+        <polygon points="208,207 201,203.5 201,210.5" fill="rgba(242,244,243,0.55)"/>
+        <line x1="370" y1="207" x2="398" y2="207" stroke="rgba(242,244,243,0.55)" stroke-width="1.3"/>
+        <polygon points="398,207 391,203.5 391,210.5" fill="rgba(242,244,243,0.55)"/>
+        <line x1="560" y1="207" x2="588" y2="207" stroke="rgba(242,244,243,0.55)" stroke-width="1.3"/>
+        <polygon points="588,207 581,203.5 581,210.5" fill="rgba(242,244,243,0.55)"/>
+
+        <text x="20" y="272" font-size="12" fill="rgba(242,244,243,0.78)" font-weight="600" font-style="italic">Option A keeps today's import, then ticks TPAR on that week's bills afterwards.</text>
+      </svg>
+      <div class="dia-cap">Today, and with Option B</div>
+    </div>
+  </section>
+
+  <section class="reveal dark">
+    <h2><span class="num">02 &middot; Two options</span>Fix the tick, or skip the import.</h2>
+    <p class="intro">Both use MYOB's API, and both set the TPAR tick on every subbie bill. The difference is whether the weekly import stays.</p>
+
+    <div class="gate">
+      <div class="q"><div class="qn">A</div><div><h4>TPAR tick only &middot; $4,000 + GST</h4><p>Nish keeps importing the file as now. Afterwards, one click marks that week's imported subbie bills as reportable for TPAR, and shows the result. Fixes the tick, nothing more.</p></div></div>
+      <div class="q"><div class="qn">B</div><div><h4>Bills straight into MYOB &middot; $6,000 + GST</h4><p>A "Send to MYOB" button in the workbook. Each bill goes in with its supplier, date, due date, bill number and TPAR tick, and the workbook shows which went in and which didn't. No import file, and the weekly import step is gone.</p></div></div>
+    </div>
+    <p class="gate-note">We recommend B. For $2,000 more it fixes TPAR and removes the weekly import, so it saves time every week rather than once a year. If you take B, you don't need A.</p>
+  </section>
+
+  <section class="reveal">
+    <h2><span class="num">03 &middot; MYOB access and timing</span>Apply early, build while we wait.</h2>
+    <p class="intro">To use the API, MYOB requires a developer access subscription, currently about $110 a month including GST, for as long as the connection is in use. We'd set it up in Allied Seafreight Logistics' name, so the connection is yours, and Nish approves it once as the MYOB administrator.</p>
+    <p class="intro">MYOB can take weeks, sometimes months, to issue the access keys. So we'd apply as soon as you accept, and build and test against MYOB's own test company file while we wait. Your live file is only touched at the end, with Nish checking a test week before anything real goes in. Most of this is remote work, so it can run over the January break.</p>
+
+    <div class="callout">
+      <p><strong>No go-live date yet.</strong> MYOB controls how long the keys take, so we won't promise a go-live date until they arrive. Once they do, we'll give you one.</p>
+    </div>
+
+    <div class="scope">
+      <div class="scope-col in">
+        <h4>Included (Option B)</h4>
+        <ul>
+          <li>Setting up the MYOB connection with Nish</li>
+          <li>"Send to MYOB" button in the runsheet workbook</li>
+          <li>Bills one per driver per day, as the workbook builds them now</li>
+          <li>Supplier, dates, due date, bill number and TPAR tick on each bill</li>
+          <li>A check that stops the same day being sent twice</li>
+          <li>Result per bill shown in the workbook</li>
+          <li>Testing in MYOB's test file, then one test week with Nish</li>
+          <li>A short how-to added to the workbook</li>
+        </ul>
+      </div>
+      <div class="scope-col out">
+        <h4>Not included</h4>
+        <ul>
+          <li>MYOB's developer access fee (about $110 a month)</li>
+          <li>Any extra Microsoft licence the connection needs (we'll confirm the cost before we build)</li>
+          <li>Changes to how runsheets are costed</li>
+          <li>Paying subbies or the ABA file</li>
+          <li>Emailing statements to subbies</li>
+          <li>Changes to FreightTracker or your MYOB setup</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2><span class="num">04 &middot; Price and terms</span>Fixed price, as before.</h2>
+    <p class="intro">Fixed price, paid the same way as the runsheet work: 50% when you accept, and 50% at go-live. It's added under our existing agreement, so accepting by email is all that's needed. As with the runsheet workbook, Allied Seafreight Logistics owns what we build once it's paid.</p>
+
+    <div class="invest">
+      <div class="invest-row">
+        <div class="invest-block">
+          <div class="invest-label">Option A</div>
+          <div class="invest-amount">$4,000 <span>+ GST</span></div>
+          <div class="invest-detail">TPAR tick only, after Nish's weekly import.</div>
+        </div>
+        <div class="invest-divide"></div>
+        <div class="invest-block">
+          <div class="invest-label">Option B &middot; recommended</div>
+          <div class="invest-amount">$6,000 <span>+ GST</span></div>
+          <div class="invest-detail">Bills straight into MYOB, TPAR ticked, no weekly import.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="epilogue reveal dark">
+    <h2><span class="num">05 &middot; Next step</span>Pick an option, or neither.</h2>
+    <p>If you'd like to go ahead, reply with A or B and we'll apply for MYOB access straight away. If neither is worth it right now, the yearly re-tick on each subbie card still works, and nothing changes.</p>
+    <div class="signoff">
+      <strong>Justin Watts, Workshop AI</strong>
+    </div>
+  </section>
+
+  <footer>
+    <p>Workshop AI &middot; Melbourne &middot; Prepared for Allied Seafreight Logistics &middot; December 2026</p>
+  </footer>
+
+</div>
+
+<script>
+  (function(){
+    var els=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:0.1,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(e){io.observe(e);});
+  })();
+</script>
+
+</body>
+</html>
