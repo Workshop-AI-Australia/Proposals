@@ -848,8 +848,14 @@
     if(!sb)return false;
     try{const r=await Promise.race([sb.from(TABLE).insert({guide:GUIDE,sid,q,a}),new Promise(res=>setTimeout(()=>res({error:'timeout'}),6000))]);return !r.error}catch(e){return false}
   };
-  const sent={};
-  const send=async(q,a,quiet)=>{const ok=await push(q,a);if(ok)sent[q]=a;if(!quiet)flash(ok?'Answer saved':'Saved on this device');return ok};
+  const sent={},pending={};
+  /* Each answer goes once: a value already sent, or on its way, isn't sent again. */
+  const send=async(q,a,quiet)=>{
+    let ok;
+    if(sent[q]===a)ok=true;
+    else if(pending[q]&&pending[q].a===a)ok=await pending[q].p;
+    else{const p=push(q,a);pending[q]={a,p};ok=await p;if(pending[q]&&pending[q].p===p)delete pending[q];if(ok)sent[q]=a}
+    if(!quiet)flash(ok?'Answer saved':'Saved on this device');return ok};
   const hhmm=()=>new Date().toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'}).toLowerCase().replace(/\s/g,'');
   document.querySelectorAll('.qbox').forEach(box=>{
     const btn=box.querySelector('.save'),out=box.querySelector('.saved');if(!btn)return;
