@@ -274,6 +274,36 @@
   .dark .qa textarea{background:rgba(242,244,243,0.06);border-color:rgba(242,244,243,0.24);color:var(--on-dark)}
   .dark .qa textarea::placeholder{color:var(--on-dark-faint)}
 </style>
+<style>
+  .pickband h2{font-size:clamp(28px,4vw,40px);font-weight:900;text-transform:uppercase;margin:12px 0 14px;max-width:22ch;color:var(--on-dark)}
+  .pickband .intro{font-size:18px;color:var(--on-dark-soft);max-width:60ch}
+  .pickband .agents{margin-top:28px}
+</style>
+<section class="dark band pickband" id="agents">
+  <div class="wrap">
+    <span class="eyebrow">The four agents</span>
+    <h2>Here's who would take it on.</h2>
+    <p class="intro">Tap any agent to see how it would work, what it takes off your plate, and the few questions we'd love your help with.</p>
+    <div class="agents" role="list">
+      <button class="acard" type="button" data-agent="office-manager" role="listitem">
+        <svg viewBox="0 0 42 42" fill="none" stroke="#A9927D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="7" width="24" height="31" rx="3"/><rect x="15" y="4" width="12" height="6" rx="2" fill="#22333B"/><path d="M14 19l3 3 5-5M14 29l3 3 5-5"/><path d="M25 20h3M25 30h3" stroke="#F2F4F3"/></svg>
+        <span class="n">Agent 1</span><h3>Office manager</h3><p>Across everything. Briefs you each morning and double-checks nothing's slipped.</p><span class="go">See how it works &rarr;</span>
+      </button>
+      <button class="acard" type="button" data-agent="content-producer" role="listitem">
+        <svg viewBox="0 0 42 42" fill="none" stroke="#A9927D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="13" width="32" height="22" rx="4"/><path d="M14 13l2.5-5h9l2.5 5"/><circle cx="21" cy="24" r="6.5" stroke="#F2F4F3"/><circle cx="31" cy="18" r="1" fill="#A9927D"/></svg>
+        <span class="n">Agent 2</span><h3>Content producer</h3><p>Turns the crew's site photos into posts, ready for your yes.</p><span class="go">See how it works &rarr;</span>
+      </button>
+      <button class="acard" type="button" data-agent="inbound-salesperson" role="listitem">
+        <svg viewBox="0 0 42 42" fill="none" stroke="#A9927D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="28" height="20" rx="3"/><path d="M5 13l14 10 14-10"/><path d="M27 32l5 5M32 32v5h-5" stroke="#F2F4F3"/></svg>
+        <span class="n">Agent 3</span><h3>Inbound salesperson</h3><p>Answers and sorts every enquiry, and briefs the team before a site visit.</p><span class="go">See how it works &rarr;</span>
+      </button>
+      <button class="acard" type="button" data-agent="accounts-agent" role="listitem">
+        <svg viewBox="0 0 42 42" fill="none" stroke="#A9927D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4h16l7 7v27H10z"/><path d="M26 4v7h7"/><path d="M15 18h12M15 23h12M15 28h6"/><circle cx="30" cy="31" r="6" fill="#22333B" stroke="#F2F4F3"/><path d="M27.5 31l2 2 3.5-3.5" stroke="#F2F4F3"/></svg>
+        <span class="n">Agent 4</span><h3>Accounts agent</h3><p>Keeps a polite rhythm of payment reminders and deals with the replies.</p><span class="go">See how it works &rarr;</span>
+      </button>
+    </div>
+  </div>
+</section>
 <main id="panels">
 
 <section class="agent" id="office-manager" hidden aria-label="Office manager">
@@ -872,7 +902,7 @@
   document.addEventListener('click',e=>{
     const c=e.target.closest('[data-agent]');if(c){show(c.dataset.agent,true);return}
     const g=e.target.closest('[data-goto]');if(g){show(g.dataset.goto,true);return}
-    if(e.target.closest('[data-back]')){document.querySelector('.hero').scrollIntoView({behavior:'smooth'})}
+    if(e.target.closest('[data-back]')){document.getElementById('agents').scrollIntoView({behavior:'smooth'})}
   });
 
   /* Content producer slider: a track moved a whole slide at a time, so no slivers of the next slide show. */
